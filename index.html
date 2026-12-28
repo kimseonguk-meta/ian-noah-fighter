@@ -514,7 +514,7 @@ h1{margin:0;font-size:22px;letter-spacing:.5px}h1 span{color:#facc15}#leftCol h1
 #vsCCard .vsName{left:0;right:0;text-align:center}
 .vsCenter{position:absolute;left:50%;bottom:9cqh;transform:translateX(-50%);width:auto;z-index:5}
 .vsMid{font-size:12cqh;font-style:italic;color:#ffe135;-webkit-text-stroke:.5cqh #d90429;
- text-shadow:.6cqh .6cqh 0 #7f0000;transform:rotate(-3deg);position:relative}
+ text-shadow:.6cqh .6cqh 0 #7f0000;transform:rotate(-2deg);position:relative}
 .vsMid::before{content:"";position:absolute;inset:-38% -30%;z-index:-1;background:#e01e26;
  clip-path:polygon(50% 0,58% 22%,78% 6%,76% 30%,100% 30%,84% 48%,100% 66%,78% 68%,86% 94%,64% 80%,52% 100%,42% 80%,18% 96%,24% 70%,0 72%,16% 52%,0 34%,24% 32%,16% 8%,38% 22%)}
 #vsStage{display:none}
@@ -597,10 +597,86 @@ img.portrait,#vsPImg,#vsCImg{image-rendering:pixelated}
  .vsCard img{height:calc(57.3cqh*var(--vsS,1))}
  .vsName{font-size:7cqh}
 }
+
+/* ===== ROUND 5: rebalance for 4+4 roster + expressive portraits =====
+   No dead blue void: left column = 1P/name + big portrait full height;
+   right zone = map (top) + large portrait grid (bottom) filling width. */
+/* TITLE: fighters flank logo, fill side voids */
+.titleFighter{display:block;bottom:2cqh;z-index:1;filter:none;animation:none}
+#titleP1{left:1.5cqw;height:56cqh;max-width:26cqw}
+#titleP2{right:1.5cqw;height:48.5cqh;max-width:26cqw;transform:scaleX(-1)}
+#titleCard .logo{font-size:26cqh}
+#titleCard .pre{top:8cqh}
+#titleCard .edition{top:65cqh}
+#titleCard .tap{top:76cqh}
+#titleCard .copy{top:85cqh}
+/* SELECT header across right zone */
+#selectHead{left:27cqw;right:21cqw;top:1.2cqh}
+#selectHead .playerSelect{font-size:7.2cqh;transform:scaleX(.72)}
+#selectUI .insertCoin{top:1cqh;right:2cqw;font-size:5.8cqh}
+/* map fills top-right zone */
+#worldSvg{left:28.5cqw;top:9.5cqh;width:69cqw;height:43cqh}
+.mapLabel{font-size:2.5cqh}
+#selectUI .mapLabel.singapore{left:65.7%!important;top:41.1%}
+#mapPin{display:block;left:63.4%;top:40.2%;width:2cqh;height:2cqh;margin:-1cqh;border:.4cqh solid #fff;background:#e11d48;box-shadow:none;animation:none}
+/* left column: 1P/name top, big portrait fills rest */
+#pvPlate{width:27cqw;height:100cqh}
+#pvDesc{left:2.4cqw;top:10.5cqh;font-size:6.4cqh}
+#pvName{left:2.4cqw;top:17.5cqh;font-size:8.6cqh}
+#pvImg{width:27cqw;height:72cqh;bottom:0;justify-content:center}
+#pvImg img.portrait{height:66cqh;max-width:27cqw}
+/* speech under name, left column */
+#pvSpeech{left:2.4cqw;top:27.5cqh;max-width:24cqw;font-size:3.2cqh;white-space:normal;line-height:1.25}
+/* grid fills bottom-right zone, large cells */
+#gridWrap{left:28.5cqw;top:54cqh;width:69cqw;height:40cqh}
+#grid{gap:.7cqh}
+.slot .th img.portrait{transform:scale(1.18);transform-origin:50% 55%}
+.lock{font-size:11cqh}
+/* modes line bottom-right, readable */
+#serviceBar{right:2cqw;bottom:1.4cqh;gap:.9cqw}
+#serviceBar button{font-size:2.5cqh;color:#aebfff}
+/* VS: portraits fill frame */
+.vsCard{padding-top:9cqh}
+.vsCard img{height:calc(66cqh*var(--vsS,1));max-width:46cqw}
+.vsName{top:77cqh;font-size:8cqh}
+.vsCenter{bottom:6cqh}
+.vsMid{font-size:16cqh}
+#vsUI .insertCoin{font-size:5.8cqh;top:1cqh;right:2cqw}
+@media (max-height:430px){
+ .vsCard img{height:calc(66cqh*var(--vsS,1))}
+ .vsName{font-size:8cqh}
+ #titleCard .logo{font-size:26cqh}
+}
+
+/* Round 5.1 screenshot fixes */
+#titleCard .logo{font-size:23cqh}
+#titleP1{height:45cqh}#titleP2{height:39cqh}
+#worldSvg{top:10.5cqh;height:42cqh}
+#mapPin{display:none}
+#pvDesc{top:13cqh}
+#pvName{top:20.5cqh;font-size:9.5cqh}
+#pvSpeech{top:32cqh}
+#pvImg{height:80cqh}
+#pvImg img.portrait{height:76cqh}
+.slot .th img.portrait{transform:none}
+@media (max-height:430px){#titleCard .logo{font-size:23cqh}}
+/* Round 5.1: strict portrait normalization (expr51 assets: head top/eye/chin
+   on identical rows). Grid has no hierarchy; VS keeps slight hierarchy but
+   eye lines align via offset compensation. */
+.vsCard img{transform:translateY(calc((1 - var(--vsS,1)) * 66cqh * 415 / 900))}
+#vsCImg{transform:scaleX(-1) translateY(calc((1 - var(--vsS,1)) * 66cqh * 415 / 900))}
+
+/* Round 5.2: full-body warm-up preview in left column */
+#pvPlate{overflow:visible}
+#pvDesc{top:14cqh}#pvName{top:21.5cqh}#pvSpeech{top:33.5cqh}
+#pvImg{height:70cqh;bottom:0;padding-bottom:1.5cqh;overflow:visible;pointer-events:none;z-index:2;align-items:flex-end;justify-content:center}
+#pvImg::after{content:"";position:absolute;left:50%;bottom:.7cqh;width:17cqw;height:2.6cqh;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(0,0,0,.5),transparent 68%);z-index:-1}
+#pvName{font-size:8.4cqh;letter-spacing:0}
+#pvImg img.fullbody{object-fit:contain;filter:drop-shadow(.7cqh .7cqh 0 rgba(0,0,0,.45));animation:none;transform-origin:50% 100%;transition:transform .13s ease-out}
 </style></head><body><div id="wrap"><div id="gameBox"><div id="introUI"><div id="titleCard" class="slam"><div class="arcadeHud"><span>1P&nbsp;&nbsp;000000</span><span>HI-SCORE&nbsp;&nbsp;1432500</span><span class="hudCoin">INSERT COIN</span></div><img id="titleP1" class="titleFighter" alt=""><img id="titleP2" class="titleFighter" alt=""><div class="pre">IAN &middot; NOAH</div><div class="logo"><span class="arcadeWord">CHIBI</span><span class="arcadeWord">FIGHTERS</span></div><div class="edition">FAMILY CHAMPIONSHIP EDITION</div><div class="tap">PUSH 1P START.</div><div class="copy">&copy;KIM FAMILY&nbsp;&nbsp;2026</div><div class="coinLine">CREDIT= 1</div></div></div>
 <canvas id="cv" width="960" height="540"></canvas>
 <div id="selectUI" class="hidden"><div id="worldMap"><img id="worldSvg" src="assets/sf2-map.png" alt="">
-<div class="mapLabel" style="left:75.8%;top:24.0%">U.S.A.</div><div class="mapLabel" style="left:80.3%;top:49.9%">BRAZIL</div><div class="mapLabel" style="left:11.9%;top:25.0%">SPAIN</div><div class="mapLabel" style="left:30.9%;top:18.6%">U.S.S.R.</div><div class="mapLabel" style="left:41.0%;top:27.2%">CHINA</div><div class="mapLabel" style="left:34.3%;top:35.8%">INDIA</div><div class="mapLabel" style="left:41.0%;top:41.2%">THAILAND</div><div class="mapLabel" style="left:54.5%;top:25.0%">JAPAN</div><div class="mapLabel singapore" style="left:48.5%;top:41.5%">SINGAPORE</div><div id="mapPin"></div><div id="mapTag">WORLD WARRIOR TOUR &middot; SINGAPORE</div></div><div class="insertCoin">INSERT COIN</div><button id="backBtn">&#9664; TITLE</button><div id="selectHead"><div class="playerSelect arcadeWord">PLAYER SELECT</div></div><div id="leftCol"><div id="pvPlate"><div id="pvStats"></div><div id="pvImg"></div><p id="pvDesc"></p><div id="pvName">1P IAN</div></div><div id="gridWrap"><div id="grid"></div><div id="recLine"></div></div></div>
+<div class="mapLabel" style="left:87.1%;top:20.7%">U.S.A.</div><div class="mapLabel" style="left:91.3%;top:43.0%">BRAZIL</div><div class="mapLabel" style="left:27.5%;top:21.5%">SPAIN</div><div class="mapLabel" style="left:45.2%;top:16.0%">U.S.S.R.</div><div class="mapLabel" style="left:54.6%;top:23.4%">CHINA</div><div class="mapLabel" style="left:48.4%;top:30.8%">INDIA</div><div class="mapLabel" style="left:54.6%;top:35.5%">THAILAND</div><div class="mapLabel" style="left:67.2%;top:21.5%">JAPAN</div><div class="mapLabel singapore" style="left:61.6%;top:35.7%">SINGAPORE</div><div id="mapPin"></div><div id="mapTag">WORLD WARRIOR TOUR &middot; SINGAPORE</div></div><div class="insertCoin">INSERT COIN</div><button id="backBtn">&#9664; TITLE</button><div id="selectHead"><div class="playerSelect arcadeWord">PLAYER SELECT</div></div><div id="leftCol"><div id="pvPlate"><div id="pvStats"></div><div id="pvImg"></div><p id="pvDesc"></p><div id="pvName">1P IAN</div></div><div id="gridWrap"><div id="grid"></div><div id="recLine"></div></div></div>
 <div id="pvSpeech"></div><div id="serviceBar" aria-label="Game mode and services">
 <span id="selectPrompt">CHOOSE YOUR FIGHTER</span>
 <button class="modeBtn" data-mode="arcade">ARCADE</button>
@@ -999,8 +1075,8 @@ let armedId=null;
    asset space; display steps narrowed per Seonguk (100/97/94/91) so Noah does
    not read much smaller than Ian. Fight-sprite hierarchy (HIER) unchanged. */
 const PORTRAIT_SCALE={seonguk:1,eunjin:.97,ian:.94,noah:.91};
-function portraitURL(id){return 'assets/portraits/'+id+'-pixelnorm.png'}
-function portraitGridURL(id){return 'assets/portraits/'+id+'-pixelnormgrid.png'}
+function portraitURL(id){return 'assets/portraits/'+id+'-expr51.png'}
+function portraitGridURL(id){return 'assets/portraits/'+id+'-expr51grid.png'}
 function speakLine(c){const el=document.getElementById('pvSpeech');el.textContent='\u201C'+LINES[c.id]+'\u201D';el.classList.remove('show');void el.offsetWidth;el.classList.add('show');sfx('select');announce(LINES[c.id],LINE_PITCH[c.id])}
 function pickFighter(c){
  if(armedId===c.id){ /* second click: confirm */
@@ -1015,9 +1091,50 @@ function pickFighter(c){
  selected=c;armedId=c.id;buildGrid();pv();speakLine(c);
  document.getElementById('selectPrompt').textContent='TAP AGAIN TO FIGHT!';
 }
-function buildGrid(){grid.innerHTML="";CHARS.forEach(c=>{const d=document.createElement('div');d.className='slot'+((gameMode==='versus2p'?(p1sel&&p1sel.id===c.id):selected.id===c.id)?' sel':'')+(armedId===c.id?' armed':'');d.setAttribute('role','button');d.setAttribute('aria-label',c.name);d.innerHTML=`<div class="th"><img class="portrait" style="height:${PORTRAIT_SCALE[c.id]*98}%" src="${portraitGridURL(c.id)}"></div><div class="nm">${c.name}</div>`;d.onmouseenter=()=>{if(selected.id===c.id)return;selected=c;armedId=null;document.getElementById('pvSpeech').classList.remove('show');buildGrid();pv()};d.onclick=()=>pickFighter(c);grid.appendChild(d)});
+function buildGrid(){grid.innerHTML="";CHARS.forEach(c=>{const d=document.createElement('div');d.className='slot'+((gameMode==='versus2p'?(p1sel&&p1sel.id===c.id):selected.id===c.id)?' sel':'')+(armedId===c.id?' armed':'');d.setAttribute('role','button');d.setAttribute('aria-label',c.name);d.innerHTML=`<div class="th"><img class="portrait" style="height:98%" src="${portraitGridURL(c.id)}"></div><div class="nm">${c.name}</div>`;d.onmouseenter=()=>{if(selected.id===c.id)return;selected=c;armedId=null;document.getElementById('pvSpeech').classList.remove('show');buildGrid();pv()};d.onclick=()=>pickFighter(c);grid.appendChild(d)});
  for(let i=0;i<4;i++){const d=document.createElement('div');d.className='slot locked';d.innerHTML=`<div class="th"><div class="lock">?</div></div><div class="nm">???</div>`;grid.appendChild(d)}}
-function pv(){loadChar(selected.id);const tag=document.getElementById('mapTag');if(tag)tag.textContent='WORLD WARRIOR TOUR · SINGAPORE';const who=gameMode==='versus2p'?(p1sel&&p1sel.id!==selected.id?'2P ':'1P '):'1P ';document.getElementById('pvName').textContent=selected.name;document.getElementById('pvDesc').textContent=who.trim();document.getElementById('pvImg').innerHTML=`<img class="portrait" style="height:${PORTRAIT_SCALE[selected.id]*44.4}cqh" src="${portraitURL(selected.id)}">`;
+/* Round 5.2 full-body warm-up: cropped union-canvas sprite frames
+   (assets/fullbody/, make_fullbody.py). Display height is set so the
+   VISIBLE idle height follows HIER 100/94/86/74 (max 52cqh), feet on a
+   common baseline (asset bottom = feet). Warm-up loop: bounce ->
+   squat stretch -> shadow-boxing arm swings -> knee lifts -> arms-up
+   stretch -> forward fold -> neck roll, with per-character tempo/flavor. */
+const FB_META={ian:{ah:474,iv:444,tx:0},noah:{ah:462,iv:440,tx:0},eunjin:{ah:501,iv:481,tx:.8},seonguk:{ah:512,iv:492,tx:1.7}};
+function fullbodyURL(id,frame){return 'assets/fullbody/'+id+'-'+frame+'.webp'}
+function warmupSteps(id){
+ const bounce=[['idle2',150,'bounce','translateY(-.8cqh)'],['idle3',150,'bounce','translateY(0)'],['idle4',150,'bounce','translateY(-.8cqh)'],['idle3',150,'bounce','translateY(0)']];
+ const squat=[['crouch3',220,'squat','translateY(0)'],['crouch2',220,'squat','translateY(.4cqh)'],['crouch1',520,'squat','translateY(.6cqh)'],['crouch2',220,'squat','translateY(.4cqh)'],['crouch3',260,'squat','translateY(0)']];
+ const shadow=[['lp1',170,'shadow','translateX(.5cqw)'],['lp2',190,'shadow','translateX(1cqw)'],['lp1',150,'shadow','translateX(.5cqw)'],['idle3',170,'shadow','translateY(-.5cqh)'],['hp1',170,'shadow','translateX(.5cqw)'],['hp2',220,'shadow','translateX(1.1cqw)'],['hp1',150,'shadow','translateX(.5cqw)'],['idle3',200,'shadow','translateY(0)']];
+ const knee=[['lk1',420,'knee','translateY(-.4cqh)'],['idle3',200,'knee','translateY(0)'],['lk1',420,'knee','translateY(-.4cqh)'],['idle3',220,'knee','translateY(0)']];
+ const stretch=[['win1',620,'stretch','scaleY(1.03)'],['idle3',240,'stretch','translateY(0)'],['intro',640,'fold','translateY(.5cqh)'],['idle3',260,'fold','translateY(0)']];
+ const neck=[['idle3',340,'neck','translateX(1cqw) rotate(-2deg)'],['idle4',340,'neck','translateX(1cqw) rotate(2deg)'],['idle3',340,'neck','translateX(1cqw) rotate(-2deg)'],['idle4',340,'neck','translateX(1cqw) rotate(0deg)']];
+ let steps=[...bounce,...bounce,...squat,...shadow,...knee,...stretch,...neck];
+ if(id==='noah')steps=[...bounce,...bounce,...bounce,...squat,...shadow,...knee,...knee,...stretch,...neck];
+ if(id==='eunjin')steps=[...bounce,...squat,...knee,...shadow,...knee,...stretch,...neck];
+ if(id==='seonguk')steps=[...bounce,...squat,...shadow,...shadow,...knee,...stretch,...neck];
+ return steps;
+}
+let wuTimer=null,wuIdx=0,wuSteps=[],wuId=null;
+function wuShow(i){
+ const box=document.getElementById('pvImg'),img=box.querySelector('img.fullbody');
+ if(!img||!wuSteps.length)return;
+ wuIdx=((i%wuSteps.length)+wuSteps.length)%wuSteps.length;
+ const [frame,ms,phase,tr]=wuSteps[wuIdx];
+ img.src=fullbodyURL(wuId,frame);
+ img.style.transform='translateX('+(FB_META[wuId].tx||0)+'cqw) '+tr;
+ box.dataset.phase=phase;box.dataset.frame=frame;box.dataset.step=wuIdx;
+}
+function startWarmup(id){
+ clearTimeout(wuTimer);wuId=id;wuSteps=warmupSteps(id);
+ wuSteps.forEach(([f])=>{const im=new Image();im.src=fullbodyURL(id,f)});
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){wuShow(1);return}
+ const tempo={noah:.82,eunjin:.95,ian:1,seonguk:1.18}[id]||1;
+ wuShow(0);
+ const tick=()=>{wuTimer=setTimeout(()=>{if(!document.getElementById('selectUI').classList.contains('hidden'))wuShow(wuIdx+1);tick()},wuSteps[wuIdx][1]*tempo)};
+ tick();
+}
+window.__warmup={set:i=>{clearTimeout(wuTimer);wuShow(i)},start:id=>startWarmup(id),steps:()=>wuSteps.map(s=>s[2]+':'+s[0])};
+function pv(){loadChar(selected.id);const tag=document.getElementById('mapTag');if(tag)tag.textContent='WORLD WARRIOR TOUR · SINGAPORE';const who=gameMode==='versus2p'?(p1sel&&p1sel.id!==selected.id?'2P ':'1P '):'1P ';document.getElementById('pvName').textContent=selected.name;document.getElementById('pvDesc').textContent=who.trim();const fb=FB_META[selected.id];document.getElementById('pvImg').innerHTML=`<img class="fullbody" alt="${selected.name}" style="height:${(HIER[selected.id]*52*fb.ah/fb.iv).toFixed(2)}cqh" src="${fullbodyURL(selected.id,'idle3')}">`;startWarmup(selected.id);
  document.getElementById('pvStats').textContent='SPECIAL  '+({ian:'ENERGY BOLT',noah:'FLAMING DASH',eunjin:'KIKOKEN',seonguk:'SONIC BOOM'})[selected.id]}
 buildGrid();pv();updRec();
 document.getElementById('selectUI').style.background='';
