@@ -22,9 +22,6 @@ h1{margin:0;font-size:22px;letter-spacing:.5px}h1 span{color:#facc15}#leftCol h1
 .slot img{max-height:100%;max-width:92%;object-fit:contain}
 .slot .nm{font-weight:900;font-size:13px;margin-top:2px}.slot .rl{font-size:9px;color:#94a3b8;font-weight:700}
 .lock{font-size:30px;padding:8px 0;color:#475569}
-#homeUI{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:7;background:linear-gradient(rgba(24,18,64,.45),rgba(24,18,64,.65))}
-#homeUI h1{color:#fff;font-size:clamp(26px,6vw,44px);font-weight:1000;letter-spacing:1px;text-shadow:0 3px 0 #312e81,0 6px 18px rgba(0,0,0,.4);text-align:center;line-height:1.15}
-#homeUI .coins{color:#fde68a;font-weight:900;font-size:15px}
 .menuBtn{width:min(320px,72vw);border:3px solid #fff;background:linear-gradient(180deg,#f59e0b,#ea580c);color:#fff;border-radius:14px;padding:11px;font-weight:1000;font-size:16px;cursor:pointer;box-shadow:0 4px 0 #9a3412}
 .menuBtn:active{transform:translateY(2px);box-shadow:0 2px 0 #9a3412}
 .menuBtn.alt{background:linear-gradient(180deg,#3b82f6,#1d4ed8);box-shadow:0 4px 0 #1e3a8a}
@@ -44,7 +41,7 @@ h1{margin:0;font-size:22px;letter-spacing:.5px}h1 span{color:#facc15}#leftCol h1
 @keyframes pvIn{from{transform:scale(.75);opacity:0}to{transform:scale(1);opacity:1}}
 #pvImg img{animation:pvIn .35s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-#homeUI,#selectUI{animation:fadeIn .3s ease}
+#selectUI{animation:fadeIn .3s ease}
 .menuBtn{transition:transform .08s}
 #backBtn{position:absolute;top:8px;left:8px;z-index:6;border:2px solid #fff;background:rgba(49,46,129,.85);color:#fff;border-radius:9px;padding:6px 10px;font-weight:900;cursor:pointer}
 #modeRow{display:flex;gap:6px;margin-bottom:8px}
@@ -53,8 +50,6 @@ h1{margin:0;font-size:22px;letter-spacing:.5px}h1 span{color:#facc15}#leftCol h1
 #recLine{font-size:11px;color:#e0e7ff;font-weight:800;margin-top:4px}
 #pvImg{flex:1;display:flex;align-items:flex-end;justify-content:center;min-height:80px}#pvImg img{max-height:100%;max-width:90%;filter:drop-shadow(0 8px 6px rgba(0,0,0,.3))}
 #pvName{font-size:24px;font-weight:1000;margin:2px;text-align:center;color:#fff}#pvDesc{font-size:11px;color:#cbd5e1;text-align:center;line-height:1.5;margin:0}
-#fightBtn{margin-top:8px;width:100%;border:0;border-radius:12px;padding:13px;font-size:18px;font-weight:1000;background:#facc15;box-shadow:0 5px 0 #a16207;cursor:pointer;flex-shrink:0}
-@media (max-height:430px){#leftCol{padding-top:30px}#leftCol h1{font-size:18px}.sub{font-size:10px;margin:2px 0 6px}#pvName{font-size:20px}#pvDesc{font-size:10px}.modeBtn{padding:6px 2px;font-size:11px}#fightBtn{padding:10px;font-size:16px}.slot .nm{font-size:12px}#pvStats .statRow{font-size:10px}}
 /* VS splash */
 #vsUI{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;gap:28px;background:radial-gradient(circle at 50% 40%,#1a1440,#05070f 78%)}
 .vsCard{display:flex;flex-direction:column;align-items:center;gap:10px;animation:vsIn .28s ease}
@@ -116,8 +111,6 @@ h1{margin:0;font-size:22px;letter-spacing:.5px}h1 span{color:#facc15}#leftCol h1
 #titleCard .tap{margin-top:20px;font-family:Impact,'Arial Black',system-ui,sans-serif;font-size:clamp(20px,4.5vh,30px);letter-spacing:3px;color:#fff;text-shadow:0 3px 0 #dc2626,0 0 16px rgba(250,204,21,.75)}
 #titleCard .tapSub{margin-top:3px;color:#bfdbfe;font-size:12px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
 #titleCard .coinLine{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#facc15;font-size:11px;font-weight:1000;letter-spacing:3px;animation:blink 1.4s infinite}
-#homeUI{background:linear-gradient(rgba(2,6,23,.38),rgba(2,6,23,.78))!important;box-shadow:inset 0 0 90px rgba(0,0,0,.75)}
-#homeUI h1{font-family:Impact,'Arial Black',system-ui,sans-serif;color:#ffd21f;letter-spacing:2px;-webkit-text-stroke:1px #7f1d1d;text-shadow:0 4px 0 #dc2626,0 8px 0 rgba(69,10,10,.9),0 14px 26px rgba(0,0,0,.75)}
 .menuBtn{clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);border:2px solid #facc15;border-radius:4px;text-transform:uppercase;letter-spacing:.6px}
 .menuBtn:hover,.menuBtn:focus-visible{filter:brightness(1.16);outline:2px solid #fff;outline-offset:2px}
 /* Select: world tour map + arcade grid */
@@ -146,8 +139,6 @@ h1{margin:0;font-size:22px;letter-spacing:.5px}h1 span{color:#facc15}#leftCol h1
 #rightCol{background:linear-gradient(160deg,rgba(30,41,82,.96),rgba(2,6,23,.96));border:3px solid #facc15;border-radius:6px;box-shadow:0 0 28px rgba(0,0,0,.65),inset 0 0 34px rgba(37,99,235,.25);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
 #pvImg{background:radial-gradient(ellipse 62% 18% at 50% 91%,rgba(250,204,21,.34),transparent 70%),radial-gradient(circle at 50% 48%,rgba(56,189,248,.22),transparent 62%)}
 #pvName{font-family:Impact,'Arial Black',system-ui,sans-serif;letter-spacing:2px;text-shadow:0 3px 0 #7f1d1d}
-#fightBtn{background:linear-gradient(180deg,#fde047,#f59e0b);border:2px solid #fff;border-radius:5px;letter-spacing:1px;text-transform:uppercase;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
-#fightBtn:active{transform:translateY(3px)}
 /* VS: split arena card */
 #vsUI{overflow:hidden;background:#020617;gap:clamp(12px,5vw,54px)}
 .vsHalf{position:absolute;inset:0;z-index:0}
@@ -181,26 +172,455 @@ h1{margin:0;font-size:22px;letter-spacing:.5px}h1 span{color:#facc15}#leftCol h1
 #titleP2{animation-name:titleBobFlip;height:min(55.6vh,304px)}
 @keyframes titleBobFlip{from{transform:scaleX(-1) translateY(0)}to{transform:scaleX(-1) translateY(-9px)}}
 #vsCImg{transform:scaleX(-1)}
-</style></head><body><div id="wrap"><div id="gameBox"><div id="introUI"><video id="introVid" src="intro.mp4" playsinline muted preload="auto"></video><button id="skipIntro">Skip &#9197;</button><div id="titleCard" class="hidden"><img id="titleP1" class="titleFighter" alt=""><img id="titleP2" class="titleFighter" alt=""><div class="pre">IAN &middot; NOAH</div><div class="logo">CHIBI<br>FIGHTERS</div><div class="tap">PRESS START</div><div class="tapSub">Touch to Start</div><div class="coinLine">INSERT COIN &middot; 1 CREDIT</div></div></div>
+
+/* ===== v23 opening redesign: authored arcade presentation =====
+   Characters, sprites, sizes and fight gameplay are untouched. */
+#gameBox{container-type:size;background:#000}
+#introUI,#selectUI,#vsUI,#storyUI,.panel{font-family:'Archivo Black','Arial Black',Impact,Haettenschweiler,sans-serif}
+.arcadeHud{position:absolute;z-index:20;top:0;left:0;right:0;height:6.2cqh;display:flex;align-items:center;justify-content:space-between;padding:0 2.2cqw;background:#000;color:#fff;font-size:2.35cqh;letter-spacing:.18em;border-bottom:.45cqh solid #1d4ed8;text-shadow:.35cqh .35cqh 0 #1e3a8a}
+.arcadeHud .hudCoin{color:#ffd21f;animation:blink 1.15s steps(2,end) infinite}
+.arcadeWord{background:linear-gradient(180deg,#fff 0 18%,#fff7ae 18% 34%,#ffd21f 34% 58%,#ff7a00 58% 78%,#d90429 78% 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#ffd21f;filter:drop-shadow(.55cqh .55cqh 0 #111) drop-shadow(1.05cqh 1.05cqh 0 rgba(127,29,29,.95))}
+
+/* TITLE / ATTRACT */
+#introUI{background:#000}
+#titleCard{overflow:hidden;background:
+ linear-gradient(104deg,rgba(185,28,28,.88) 0 17%,rgba(185,28,28,0) 17.4%),
+ linear-gradient(256deg,rgba(29,78,216,.9) 0 17%,rgba(29,78,216,0) 17.4%),
+ linear-gradient(180deg,rgba(0,0,24,.72) 0 18%,rgba(0,0,24,.08) 42%,rgba(0,0,0,.18) 72%,rgba(0,0,0,.88) 100%),
+ url(assets/stage-main.webp) center 43%/cover no-repeat}
+#titleCard::before{content:"";position:absolute;left:0;right:0;bottom:0;height:13cqh;background:linear-gradient(180deg,transparent,#000 58%);transform:none;opacity:1}
+#titleCard::after{inset:1.15cqh;border:.45cqh solid rgba(255,210,31,.92);outline:.35cqh solid rgba(217,4,41,.95);outline-offset:.65cqh}
+.titleFighter{bottom:4.6cqh;height:69cqh;max-width:31cqw;filter:drop-shadow(1.2cqh 1.2cqh 0 rgba(0,0,0,.55));animation:titleBob 1.05s steps(2,end) infinite alternate}
+#titleP1{left:3.2cqw}#titleP2{right:3.2cqw;height:59cqh}
+#titleCard .pre{position:absolute;top:9.2cqh;left:0;right:0;text-align:center;font-size:4.1cqh;letter-spacing:.34em;color:#fff;text-shadow:.45cqh .45cqh 0 #1d4ed8,.9cqh .9cqh 0 #000}
+#titleCard .logo{position:absolute;top:15.5cqh;left:0;right:0;text-align:center;font-family:'Archivo Black','Arial Black',Impact,sans-serif;font-size:16.2cqh;line-height:.82;letter-spacing:.015em;transform:scaleX(.9)}
+#titleCard .logo span{display:block}
+#titleCard .edition{position:absolute;top:49.5cqh;left:50%;transform:translateX(-50%) skewX(-8deg);padding:.65cqh 2.2cqw;background:#b91c1c;border:.4cqh solid #fff;color:#fff;font-size:2.45cqh;letter-spacing:.24em;white-space:nowrap;box-shadow:.7cqh .7cqh 0 #000}
+#titleCard .tap{position:absolute;left:0;right:0;bottom:12.2cqh;margin:0;text-align:center;font-size:4.7cqh;letter-spacing:.22em;color:#fff;text-shadow:.45cqh .45cqh 0 #b91c1c,.9cqh .9cqh 0 #000;animation:blink 1.05s steps(2,end) infinite}
+#titleCard .coinLine{bottom:3.1cqh;font-size:2.25cqh;letter-spacing:.3em;color:#ffd21f;text-shadow:.35cqh .35cqh 0 #000}
+
+/* MODE SELECT */
+ linear-gradient(90deg,rgba(0,0,22,.94) 0 43%,rgba(0,0,22,.68) 58%,rgba(0,0,22,.12) 78%),
+ linear-gradient(180deg,rgba(0,0,20,.55),transparent 35%,rgba(0,0,0,.72)),
+ url(assets/stage-main.webp) center 43%/cover no-repeat;box-shadow:inset 0 0 12cqh rgba(0,0,0,.8)}
+#homeP1{right:23cqw;height:76cqh}
+#homeP2{right:2.5cqw;height:64cqh;transform:scaleX(-1)}
+@keyframes cursorBlink{50%{opacity:.25}}
+
+/* PLAYER SELECT */
+#selectUI{display:block;padding:0;overflow:hidden;background:#00008f;isolation:isolate}
+#worldMap{position:absolute;inset:0 0 auto 0;height:56cqh;z-index:0;overflow:hidden;background:radial-gradient(circle at 50% 42%,#123f9e 0,#00008f 58%,#000064 100%)}
+#worldMap::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.08) .25cqh,transparent .25cqh),linear-gradient(90deg,rgba(255,255,255,.08) .25cqh,transparent .25cqh);background-size:7cqw 7cqh;opacity:.55}
+#worldMap::after{display:none}
+#worldSvg{position:absolute;left:2cqw;right:2cqw;top:7.2cqh;width:96cqw;height:47cqh}
+#mapPin{left:73.6%;top:64.5%;width:2.4cqh;height:2.4cqh;margin:-1.2cqh;border:.45cqh solid #fff;background:#e11d48;box-shadow:0 0 0 .8cqh rgba(225,29,72,.35),0 0 2.4cqh #ffd21f}
+#mapTag{left:50%;top:10.2cqh;transform:translateX(-50%);padding:.45cqh 1.4cqw;background:#000;border:.35cqh solid #ffd21f;color:#fff;font-size:2.15cqh;letter-spacing:.24em}
+#selectHead{position:absolute;z-index:5;top:1.7cqh;left:0;right:0;text-align:center;pointer-events:none}
+#selectHead .playerSelect{font-size:6.4cqh;line-height:1;letter-spacing:.12em;transform:scaleX(.92)}
+#backBtn{position:absolute;z-index:8;top:2cqh;left:2cqw;border:0;border-radius:0;background:#000;color:#fff;padding:.8cqh 1.1cqw;font-family:'Archivo Black','Arial Black',Impact,sans-serif;font-size:2.35cqh;letter-spacing:.16em;box-shadow:.55cqh .55cqh 0 #b91c1c;cursor:pointer}
+#backBtn:hover,#backBtn:focus-visible{color:#ffd21f;outline:.35cqh solid #fff}
+#leftCol{position:absolute;z-index:3;left:0;top:54cqh;bottom:0;width:68cqw;padding:0;display:flex;flex-direction:row;background:#020617;border-top:.7cqh solid #ffd21f;box-shadow:0 -1.2cqh 3cqh rgba(0,0,0,.45)}
+#pvPlate{position:relative;width:27cqw;flex:0 0 27cqw;overflow:hidden;background:linear-gradient(112deg,#7f1d1d 0 58%,#111827 58.4%);border-right:.45cqh solid #334155}
+#pvPlate::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12cqh;background:linear-gradient(180deg,transparent,#000 72%)}
+#pvImg{position:absolute;z-index:1;left:0;right:0;top:1cqh;bottom:7.2cqh;display:flex;align-items:flex-end;justify-content:center;min-height:0;background:none}
+#pvImg img{height:100%;max-height:none;max-width:none;filter:drop-shadow(.9cqh .9cqh 0 rgba(0,0,0,.5));animation:pvIn .22s steps(3,end)}
+#pvName{position:absolute;z-index:3;left:1.4cqw;bottom:1.5cqh;margin:0;text-align:left;font-size:6.2cqh;line-height:.95;letter-spacing:.05em;color:#fff;text-shadow:.5cqh .5cqh 0 #b91c1c,1cqh 1cqh 0 #000;transform:scaleX(.92);transform-origin:left}
+#pvDesc{position:absolute;z-index:3;left:1.5cqw;bottom:8.4cqh;margin:0;color:#fde68a;font-size:2.05cqh;letter-spacing:.18em;text-align:left;text-shadow:.35cqh .35cqh 0 #000}
+#pvStats{position:absolute;z-index:3;top:1.4cqh;left:1.2cqw;padding:.55cqh .8cqw;background:#000;border-left:.7cqh solid #ffd21f;color:#fff;font-size:2cqh;letter-spacing:.14em;white-space:nowrap}
+#gridWrap{flex:1;min-width:0;padding:1.4cqh 1.1cqw .8cqh;background:linear-gradient(180deg,#07133d,#020617)}
+#grid{height:calc(100% - 3.4cqh);display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:.7cqh;flex:none;min-height:0}
+.slot{position:relative;overflow:hidden;padding:0;border:.45cqh solid #dbeafe;border-radius:0;background:#07133d;clip-path:none;cursor:pointer;transition:filter .08s,transform .08s}
+.slot:hover{filter:brightness(1.18);transform:none}
+.slot .th{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 88%,rgba(255,210,31,.34),transparent 48%),linear-gradient(180deg,#1e40af,#020617);border-radius:0}
+.slot .th img{height:148%;width:auto;max-width:none;max-height:none;object-fit:contain;transform:translateY(13%) scale(var(--uiScale,1));transform-origin:50% 100%}
+.slot .nm{position:absolute;z-index:3;left:0;right:0;bottom:0;margin:0;padding:.45cqh 0;background:#000;color:#fff;font-size:2.25cqh;line-height:1;letter-spacing:.12em;text-align:center}
+.slot .rl{display:none}
+.slot.sel{border-color:#ffd21f;box-shadow:0 0 0 .45cqh #b91c1c,0 0 2.6cqh rgba(255,210,31,.85);animation:none;transform:none}
+.slot.sel .nm{background:#b91c1c;color:#fff}
+.slot.sel::before{content:"▶";position:absolute;z-index:4;left:.45cqw;top:.2cqh;color:#ffd21f;font-size:3.2cqh;text-shadow:.35cqh .35cqh 0 #000}
+.slot.locked{cursor:default;border-color:#475569}
+.slot.locked .th{background:repeating-linear-gradient(45deg,#020617 0 1.6cqh,#111827 1.6cqh 3.2cqh)}
+.slot.locked .nm{color:#94a3b8}
+.lock{font-family:'Archivo Black','Arial Black',Impact,sans-serif;font-size:11cqh;line-height:1;color:#334155;text-shadow:.6cqh .6cqh 0 #000;padding:0}
+#recLine{height:3.4cqh;display:flex;align-items:center;color:#bfdbfe;font-size:2.05cqh;font-weight:400;letter-spacing:.16em;margin:0;text-transform:uppercase}
+#rightCol{position:absolute;z-index:3;right:0;top:54cqh;bottom:0;width:32cqw;padding:1.6cqh 1.4cqw 1.4cqh;display:flex;flex-direction:column;align-items:stretch;overflow:hidden;background:#050816;border:0;border-top:.7cqh solid #ffd21f;border-left:.45cqh solid #334155;border-radius:0;box-shadow:none;clip-path:none}
+#pvScroll{flex:1;min-height:0;width:100%;overflow:hidden;display:flex;flex-direction:column;align-items:stretch}
+#modeLabel{color:#fff;font-size:2.6cqh;letter-spacing:.24em;margin-bottom:1cqh;text-shadow:.35cqh .35cqh 0 #1d4ed8}
+#modeRow{display:flex;flex-direction:column;gap:.65cqh;margin:0}
+.modeBtn{position:relative;flex:none;border:0;border-left:.8cqh solid transparent;border-radius:0;background:rgba(255,255,255,.06);color:#dbeafe;padding:.85cqh .8cqw .85cqh 3.4cqw;text-align:left;font-family:'Archivo Black','Arial Black',Impact,sans-serif;font-size:2.75cqh;line-height:1;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.modeBtn::before{content:"▶";position:absolute;left:1cqw;top:50%;transform:translateY(-52%);color:#ffd21f;opacity:0}
+.modeBtn.sel{background:linear-gradient(90deg,#b91c1c,rgba(185,28,28,.15));border-left-color:#ffd21f;color:#fff}
+.modeBtn.sel::before{opacity:1;animation:cursorBlink .55s steps(2,end) infinite}
+#selectPrompt{margin-top:1.2cqh;color:#fde68a;font-size:2.05cqh;line-height:1.35;letter-spacing:.14em;text-transform:uppercase}
+
+/* VS TRANSITION */
+#vsUI{overflow:hidden;gap:0;background:
+ linear-gradient(104deg,rgba(185,28,28,.88) 0 43%,rgba(0,0,0,0) 43.4%),
+ linear-gradient(256deg,rgba(29,78,216,.9) 0 43%,rgba(0,0,0,0) 43.4%),
+ linear-gradient(180deg,rgba(0,0,20,.62),transparent 38%,rgba(0,0,0,.82)),
+ url(assets/stage-main.webp) center 43%/cover no-repeat}
+.vsHalf{display:none}
+.vsCard{width:39cqw;height:100%;justify-content:flex-end;gap:0;padding-bottom:8.5cqh}
+.vsCard img{height:calc(69cqh*var(--vsS,1));max-width:34cqw;object-fit:contain;filter:drop-shadow(1.1cqh 1.1cqh 0 rgba(0,0,0,.58))}
+.vsSide{position:absolute;top:9cqh;padding:.55cqh 1.2cqw;background:#000;border:.35cqh solid #ffd21f;color:#fff;font-size:2.35cqh;letter-spacing:.24em}
+#vsPCard .vsSide{left:3cqw}#vsCCard .vsSide{right:3cqw}
+.vsName{position:absolute;bottom:2.6cqh;padding:0;background:none;border:0;clip-path:none;font-size:7.2cqh;line-height:1;letter-spacing:.05em;color:#fff;text-shadow:.55cqh .55cqh 0 #b91c1c,1.1cqh 1.1cqh 0 #000;transform:scaleX(.92)}
+#vsPCard .vsName{left:3cqw;transform-origin:left}#vsCCard .vsName{right:3cqw;transform-origin:right}
+.vsCenter{width:22cqw;align-self:center}
+.vsMid{padding:2.2cqh 2.4cqw;background:#b91c1c;border:.65cqh solid #ffd21f;box-shadow:.9cqh .9cqh 0 #000;color:#fff;-webkit-text-stroke:0;font-size:11cqh;line-height:.9;letter-spacing:.02em;text-shadow:.55cqh .55cqh 0 #450a0a;transform:rotate(-4deg)}
+#vsStage{position:absolute;left:50%;bottom:2.8cqh;transform:translateX(-50%);padding:.65cqh 1.5cqw;background:#000;border:.35cqh solid #fff;color:#fde68a;font-size:2.25cqh;letter-spacing:.2em;white-space:nowrap}
+
+/* Opening-adjacent plates: no white mobile cards or emoji */
+.panel{background:rgba(0,0,18,.78)}
+.panelCard{background:#050816;color:#fff;border:.5cqh solid #ffd21f;border-radius:0;box-shadow:1cqh 1cqh 0 #b91c1c;font-family:'Archivo Black','Arial Black',Impact,sans-serif}
+.panelCard h3{color:#ffd21f;letter-spacing:.12em;text-transform:uppercase}
+.panelCard .row{border-bottom:.3cqh solid #334155}
+.panelCard small{color:#bfdbfe}
+.closeBtn{border:.4cqh solid #fff;border-radius:0;background:#ffd21f;color:#111827;font-family:'Archivo Black','Arial Black',Impact,sans-serif;letter-spacing:.14em;text-transform:uppercase;box-shadow:.55cqh .55cqh 0 #b91c1c}
+#storyBox{background:#050816;color:#fff;border:.5cqh solid #ffd21f;border-radius:0;box-shadow:.8cqh .8cqh 0 #b91c1c;font-family:'Archivo Black','Arial Black',Impact,sans-serif}
+#storyBox .who{color:#ffd21f;letter-spacing:.16em;text-transform:uppercase}
+#storyBox button{border-radius:0;background:#ffd21f;color:#111827;font-family:'Archivo Black','Arial Black',Impact,sans-serif;text-transform:uppercase}
+#storyBox button.skip{background:#1e293b;color:#fff}
+
+@media (max-height:430px){
+ #titleCard .logo{font-size:16.2cqh}.titleFighter{height:69cqh}#titleP2{height:59cqh}#titleCard .tap{font-size:4.7cqh}.coinLine{bottom:3.1cqh}
+ #leftCol h1{font-size:inherit}.vsCard img{height:calc(69cqh*var(--vsS,1))}.vsName{font-size:7.2cqh}#vsStage{font-size:2.25cqh}
+}
+
+
+/* v23 polish after screenshot review */
+@keyframes blink{0%,58%{opacity:1}59%,100%{opacity:.16}}
+#titleCard{background:
+ repeating-linear-gradient(115deg,rgba(255,255,255,.055) 0 .7cqh,transparent .7cqh 2.2cqh),
+ linear-gradient(104deg,rgba(185,28,28,.84) 0 17%,rgba(185,28,28,0) 17.4%),
+ linear-gradient(256deg,rgba(29,78,216,.86) 0 17%,rgba(29,78,216,0) 17.4%),
+ linear-gradient(180deg,rgba(0,0,24,.72) 0 18%,rgba(0,0,24,.08) 42%,rgba(0,0,0,.18) 72%,rgba(0,0,0,.88) 100%),
+ url(assets/stage-main.webp) center 43%/cover no-repeat}
+#pvImg img{transform:scale(1.16);transform-origin:50% 100%}
+.modeBtn{background:transparent}
+#worldSvg{filter:drop-shadow(.7cqh .7cqh 0 rgba(0,0,0,.45))}
+#vsUI{background:
+ repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 .7cqh,transparent .7cqh 2.2cqh),
+ linear-gradient(104deg,rgba(185,28,28,.84) 0 43%,rgba(0,0,0,0) 43.4%),
+ linear-gradient(256deg,rgba(29,78,216,.86) 0 43%,rgba(0,0,0,0) 43.4%),
+ linear-gradient(180deg,rgba(0,0,20,.62),transparent 38%,rgba(0,0,0,.82)),
+ url(assets/stage-main.webp) center 43%/cover no-repeat}
+
+
+/* v23 final composition tweaks */
+#mapPin{left:68.2%;top:65.5%}
+#pvImg img{transform:translateX(8%) scale(1.24);transform-origin:50% 100%}
+
+
+/* ===== ROUND 3: painted backgrounds + literal SF2 opening composition =====
+   No menu screen, no right-side panel, no START FIGHT block.
+   Title -> PLAYER SELECT (map hero) -> VS -> fight. Characters unchanged. */
+@font-face{font-family:'Archivo Black';src:url(assets/painted/ArchivoBlack-Regular.ttf) format('truetype');font-display:swap}
+#introUI,#selectUI,#vsUI,#storyUI,.panel{font-family:'Archivo Black','Arial Black',Impact,sans-serif}
+.arcadeHud{height:5.6cqh;font-size:2.25cqh;letter-spacing:.18em;text-shadow:.35cqh .35cqh 0 #1e3a8a;border-bottom:.45cqh solid #123f9e}
+.arcadeWord{background:linear-gradient(180deg,#fff 0 17%,#fff7ae 17% 34%,#ffd21f 34% 57%,#ff7a00 57% 78%,#d90429 78% 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#ffd21f;filter:drop-shadow(.55cqh .55cqh 0 #111) drop-shadow(1.05cqh 1.05cqh 0 rgba(127,29,29,.95))}
+/* TITLE */
+#titleCard{background:linear-gradient(180deg,rgba(0,0,35,.58) 0,rgba(0,0,35,.05) 34%,rgba(0,0,0,.08) 68%,rgba(0,0,0,.72) 100%),url(assets/painted/arena-title.webp) center 46%/cover no-repeat;image-rendering:auto}
+#titleCard::before{height:15cqh;background:linear-gradient(180deg,transparent,#000 82%)}
+#titleCard::after{inset:1cqh;border:.4cqh solid rgba(255,210,31,.9);outline:.3cqh solid rgba(217,4,41,.9);outline-offset:.55cqh;box-shadow:none}
+#titleCard .pre{top:8.4cqh;font-size:3.7cqh;letter-spacing:.34em;text-shadow:.45cqh .45cqh 0 #1d4ed8,.9cqh .9cqh 0 #000}
+#titleCard .logo{top:14.2cqh;font-family:'Archivo Black','Arial Black',Impact,sans-serif;font-size:16.4cqh;line-height:.82;letter-spacing:.01em;transform:scaleX(.9)}
+#titleCard .edition{top:49cqh;font-size:2.35cqh;letter-spacing:.24em;background:#b91c1c;border:.4cqh solid #fff;box-shadow:.7cqh .7cqh 0 #000;transform:translateX(-50%) skewX(-8deg)}
+#titleCard .tap{bottom:11.8cqh;font-size:4.8cqh;letter-spacing:.22em;text-shadow:.45cqh .45cqh 0 #b91c1c,.9cqh .9cqh 0 #000}
+#titleCard .coinLine{bottom:3cqh;font-size:2.2cqh;letter-spacing:.3em}
+.titleFighter{bottom:4.2cqh;filter:drop-shadow(1.1cqh 1.1cqh 0 rgba(0,0,0,.55))}
+#titleP1{left:3cqw;height:69cqh}#titleP2{right:3cqw;height:59.3cqh}
+/* PLAYER SELECT: map dominates upper 60%, portrait + grid below */
+#selectUI{background:#000064}
+#worldMap{height:60cqh;background:#000064}
+#worldMap::before{display:block;background:linear-gradient(180deg,rgba(0,0,80,.18),transparent 28%,transparent 78%,rgba(0,0,40,.35));background-size:auto;opacity:1;z-index:2;pointer-events:none}
+#worldSvg{left:0;top:0;width:100%;height:100%;object-fit:fill;image-rendering:auto;filter:saturate(1.08) contrast(1.04)}
+.mapLabel{position:absolute;z-index:3;transform:translate(-50%,-50%);color:#fff;font-size:2.15cqh;letter-spacing:.16em;text-shadow:.35cqh .35cqh 0 #000064,.7cqh .7cqh 0 rgba(0,0,0,.65);white-space:nowrap;pointer-events:none}
+.mapLabel.singapore{color:#ffd21f}
+#mapPin{left:75.4%;top:60.5%;width:2.2cqh;height:2.2cqh;margin:-1.1cqh;border:.45cqh solid #fff;border-radius:50%;background:#e11d48;box-shadow:0 0 0 .7cqh rgba(225,29,72,.35),.45cqh .45cqh 0 rgba(0,0,0,.65);z-index:4}
+#mapTag{display:none}
+#selectHead{top:1.5cqh;z-index:6}
+#selectHead .playerSelect{font-family:'Archivo Black','Arial Black',Impact,sans-serif;font-size:6.6cqh;letter-spacing:.1em;transform:scaleX(.92)}
+#backBtn{top:1.8cqh;left:1.6cqw;font-family:'Archivo Black','Arial Black',Impact,sans-serif;font-size:2.2cqh;letter-spacing:.14em;background:rgba(0,0,40,.82);border:.35cqh solid #fff;box-shadow:.5cqh .5cqh 0 #b91c1c;padding:.7cqh 1cqw}
+#leftCol{top:60cqh;bottom:6cqh;width:100cqw;background:#000064;border-top:.65cqh solid #ffd21f;box-shadow:0 -1cqh 2.4cqh rgba(0,0,0,.45)}
+#pvPlate{width:24cqw;flex-basis:24cqw;background:linear-gradient(180deg,rgba(0,0,70,.18),rgba(0,0,35,.72)),url(assets/painted/arena-vs.webp) 18% 72%/cover no-repeat;border-right:.45cqh solid #000}
+#pvPlate::after{height:11cqh;background:linear-gradient(180deg,transparent,#000 78%)}
+#pvImg{top:.4cqh;bottom:6.4cqh}
+#pvImg img{filter:drop-shadow(.9cqh .9cqh 0 rgba(0,0,0,.55))}
+#pvName{font-family:'Archivo Black','Arial Black',Impact,sans-serif;font-size:6cqh;letter-spacing:.04em;transform:scaleX(.92);text-shadow:.5cqh .5cqh 0 #b91c1c,1cqh 1cqh 0 #000}
+#pvDesc{font-size:2cqh;letter-spacing:.2em;bottom:7.8cqh}
+#pvStats{display:none}
+#gridWrap{padding:1.1cqh 1cqw .7cqh;background:#000064}
+#grid{height:calc(100% - 3cqh);gap:.65cqh}
+.slot{border:.45cqh solid #dbeafe;background:#00008f}
+.slot .th{background:linear-gradient(180deg,rgba(0,0,90,.08),rgba(0,0,45,.62)),url(assets/painted/arena-title.webp) center 76%/cover no-repeat}
+.slot .th::after{display:none}
+.slot .th img{height:140%;transform:translateY(10%) scale(var(--uiScale,1))}
+.slot .nm{font-family:'Archivo Black','Arial Black',Impact,sans-serif;font-size:2.2cqh;letter-spacing:.1em;padding:.45cqh 0}
+.slot.sel{border-color:#ffd21f;box-shadow:0 0 0 .45cqh #b91c1c}
+.slot.locked .th{background:linear-gradient(180deg,rgba(0,0,60,.35),rgba(0,0,25,.88)),url(assets/painted/worldmap.webp) center/cover no-repeat;align-items:center;justify-content:center}
+.lock{font-family:'Archivo Black','Arial Black',Impact,sans-serif;font-size:9cqh;color:rgba(219,234,254,.72);text-shadow:.6cqh .6cqh 0 #000;margin-bottom:3cqh}
+#recLine{height:3cqh;font-size:1.95cqh;letter-spacing:.14em}
+#serviceBar{position:absolute;z-index:7;left:0;right:0;bottom:0;height:6cqh;display:flex;align-items:center;gap:1.15cqw;padding:0 1.4cqw;background:#000;border-top:.45cqh solid #123f9e;color:#dbeafe;white-space:nowrap;overflow:hidden}
+#selectPrompt{color:#ffd21f;font-size:2.05cqh;letter-spacing:.14em;margin-right:.4cqw}
+#serviceBar button{border:0;border-left:.65cqh solid transparent;border-radius:0;background:transparent;color:#dbeafe;padding:.65cqh .55cqw .65cqh 1.55cqw;font-family:'Archivo Black','Arial Black',Impact,sans-serif;font-size:2.15cqh;line-height:1;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;position:relative;text-shadow:.35cqh .35cqh 0 #000}
+#serviceBar button::before{content:"▶";position:absolute;left:.25cqw;top:50%;transform:translateY(-52%);color:#ffd21f;opacity:0}
+#serviceBar button.sel,#serviceBar button:hover,#serviceBar button:focus-visible{background:#b91c1c;border-left-color:#ffd21f;color:#fff;outline:0}
+#serviceBar button.sel::before,#serviceBar button:hover::before{opacity:1}
+.serviceSep{width:.35cqh;height:3.4cqh;background:#334155;flex:none}
+#coinLine{margin-left:auto;color:#ffd21f;font-size:2cqh;letter-spacing:.12em}
+/* VS: painted arena, facing portraits, no split fields */
+#vsUI{background:linear-gradient(180deg,rgba(0,0,35,.42),transparent 34%,rgba(0,0,0,.58)),url(assets/painted/arena-vs.webp) center 46%/cover no-repeat;image-rendering:auto}
+#vsUI::before{display:none}
+.vsCard{width:40cqw;padding-bottom:9cqh}
+.vsCard img{height:calc(70cqh*var(--vsS,1));max-width:35cqw;filter:drop-shadow(1.1cqh 1.1cqh 0 rgba(0,0,0,.58))}
+.vsSide{top:8.2cqh;font-size:2.2cqh;letter-spacing:.22em;background:rgba(0,0,25,.86);border:.35cqh solid #ffd21f;padding:.55cqh 1.1cqw}
+.vsName{font-family:'Archivo Black','Arial Black',Impact,sans-serif;font-size:7.4cqh;letter-spacing:.04em;transform:scaleX(.92);text-shadow:.55cqh .55cqh 0 #b91c1c,1.1cqh 1.1cqh 0 #000}
+.vsCenter{width:20cqw}
+.vsMid{font-family:'Archivo Black','Arial Black',Impact,sans-serif;font-size:13cqh;line-height:.9;background:none;border:0;box-shadow:none;transform:rotate(-4deg);color:#ffd21f;-webkit-text-stroke:.55cqh #7f1d1d;text-shadow:.7cqh .7cqh 0 #b91c1c,1.3cqh 1.3cqh 0 #000}
+#vsStage{font-size:2.15cqh;letter-spacing:.18em;background:rgba(0,0,25,.88);border:.35cqh solid #fff}
+.panelCard,#storyBox{font-family:'Archivo Black','Arial Black',Impact,sans-serif}
+@media (max-height:430px){
+ #titleCard .logo{font-size:16.4cqh}.titleFighter{height:69cqh}#titleP2{height:59.3cqh}
+ .vsCard img{height:calc(70cqh*var(--vsS,1))}.vsName{font-size:7.4cqh}
+ #serviceBar{gap:.65cqw;padding:0 .8cqw}#selectPrompt{display:none}#serviceBar button{font-size:2cqh;padding-left:1.25cqw}
+}
+
+/* Round 3 screenshot-review fixes */
+.panel{z-index:30}
+#storyUI{z-index:29}
+#titleCard .logo span{-webkit-text-stroke:.32cqh #450a0a;-webkit-text-fill-color:transparent}
+#titleCard .tap{animation-duration:1.45s;animation-delay:.55s;text-shadow:.45cqh .45cqh 0 #b91c1c,.9cqh .9cqh 0 #000,0 0 2.2cqh rgba(0,0,0,.9)}
+#titleCard .coinLine{animation-delay:.55s;text-shadow:.35cqh .35cqh 0 #000,0 0 1.6cqh #000}
+.slot .th img{height:208%;transform:translateY(27%) scale(var(--uiScale,1))}
+.slot:nth-child(3) .th img{transform:translate(-9%,27%) scale(var(--uiScale,1))}
+.slot:nth-child(4) .th img{transform:translate(-15%,27%) scale(var(--uiScale,1))}
+#pvImg{top:0;bottom:5.9cqh}
+#pvImg img{transform:translateX(0) scale(1.38);transform-origin:50% 100%}
+.mapLabel.singapore{left:79.5%!important}
+
+/* Round 3 second screenshot-review fixes */
+#titleCard .logo span{-webkit-text-stroke:0;-webkit-text-fill-color:transparent;background-size:100% 100%}
+.slot .th img{height:186%;transform:translateY(22%) scale(var(--uiScale,1))}
+.slot:nth-child(3) .th img{transform:translate(-6%,22%) scale(var(--uiScale,1))}
+.slot:nth-child(4) .th img{transform:translate(-10%,22%) scale(var(--uiScale,1))}
+#pvImg{bottom:6.7cqh}
+#pvImg img{transform:translateX(0) scale(1.22)}
+.mapLabel.singapore{left:82%!important}
+
+/* Round 3 logo/crop correction */
+#titleCard .logo{filter:drop-shadow(.55cqh .55cqh 0 #111) drop-shadow(1.05cqh 1.05cqh 0 rgba(127,29,29,.95))}
+#titleCard .logo span{background:linear-gradient(180deg,#ffffff 0 15%,#fff3a0 15% 32%,#ffd21f 32% 55%,#ff7a00 55% 76%,#d90429 76% 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:0;filter:none;text-shadow:none}
+.slot:nth-child(3) .th img{transform:translate(-6%,30%) scale(var(--uiScale,1))}
+.slot:nth-child(4) .th img{transform:translate(-10%,34%) scale(var(--uiScale,1))}
+#pvImg img{transform:translateX(0) scale(1.16)}
+
+/* Round 3.1: front portraits + speech line */
+.slot .th img.portrait{height:100%;width:100%;object-fit:cover;object-position:50% 18%;transform:none}
+.slot.armed{border-color:#fff;box-shadow:0 0 0 .45cqh #ffd21f,0 0 2.4cqh rgba(255,210,31,.9)}
+#pvImg img.portrait{height:100%;width:100%;object-fit:cover;object-position:50% 12%;transform:none;filter:none}
+#pvSpeech{position:absolute;z-index:6;left:4%;right:4%;top:3cqh;background:#fff;color:#111;border:.45cqh solid #111;box-shadow:.7cqh .7cqh 0 rgba(0,0,0,.55);padding:1.1cqh 1.2cqw;font-size:2.5cqh;line-height:1.25;letter-spacing:.03em;text-align:center;opacity:0;transform:translateY(-1cqh) scale(.94);transition:opacity .14s,transform .14s;pointer-events:none}
+#pvSpeech.show{opacity:1;transform:none}
+#pvSpeech::after{content:"";position:absolute;left:50%;bottom:-1.7cqh;margin-left:-1.1cqh;border:1.1cqh solid transparent;border-top:1.1cqh solid #111;border-bottom:0}
+
+/* Round 3.1 framing fixes */
+.slot .th img.portrait{object-position:50% 0}
+#pvImg img.portrait{object-fit:cover;object-position:50% 0}
+#pvSpeech{left:1.2cqw;right:auto;width:31cqw;top:auto;bottom:35.5cqh;z-index:8}
+
+/* ===== ROUND 4: literal SF2CE reference replication =====
+   Frame map (640x360 ref): solid blue #00077C everywhere; no arena, no HUD strip,
+   no menu, no panels. Title=logo+edition+PUSH 1P START+credit. Select=PLAYER SELECT
+   + INSERT COIN, flat map center, 1P/name left, big portrait bottom-left, small
+   portrait grid bottom-center, empty blue elsewhere. VS=two busts + names + VS burst. */
+#introUI,#selectUI,#vsUI{background:#00077c}
+.arcadeHud{display:none}
+.titleFighter{display:none}
+#titleCard{background:#00077c}
+#titleCard::before,#titleCard::after{display:none}
+#titleCard .pre{top:9cqh;font-size:5.2cqh;letter-spacing:.3em;color:#fff;
+ background:linear-gradient(180deg,#fff59d 0,#aeea00 38%,#00b0ff 72%,#01579b 100%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(.5cqh .5cqh 0 #263238);transform:skewX(-6deg)}
+#titleCard .logo{top:17cqh;font-size:19cqh;line-height:.86;transform:skewX(-6deg)}
+#titleCard .logo span{background:linear-gradient(180deg,#fff59d 0,#c6ff00 30%,#00e5ff 62%,#0277bd 100%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+ filter:drop-shadow(.7cqh .7cqh 0 #263238)}
+#titleCard .edition{top:60cqh;background:none;border:0;box-shadow:none;transform:translateX(-50%);
+ color:#ff8f3d;font-size:3.4cqh;letter-spacing:.42em;text-shadow:.35cqh .35cqh 0 #4a1500}
+#titleCard .tap{bottom:26cqh;color:#ffe135;font-size:3.6cqh;letter-spacing:.14em;
+ text-shadow:.35cqh .35cqh 0 #4a1500;animation:blink 1.05s steps(2,end) infinite}
+#titleCard .copy{position:absolute;left:0;right:0;bottom:18.5cqh;text-align:center;
+ color:#ff8f3d;font-size:3cqh;letter-spacing:.3em;text-shadow:.35cqh .35cqh 0 #4a1500}
+#titleCard .coinLine{left:auto;right:3cqw;bottom:4cqh;text-align:right;color:#ffe135;
+ font-size:3.2cqh;letter-spacing:.18em;text-shadow:.35cqh .35cqh 0 #4a1500;animation:none}
+/* SELECT */
+#worldMap{height:100cqh;background:#00077c}
+#worldMap::before{display:none}
+#worldSvg{left:9cqw;top:6.5cqh;width:82cqw;height:55cqh;object-fit:fill;filter:none}
+.mapLabel{font-size:2.3cqh;letter-spacing:.08em;color:#fff;text-shadow:.3cqh .3cqh 0 #00077c}
+.mapLabel.singapore{color:#ffe135}
+#mapPin{display:none}
+#selectHead{top:1.6cqh}
+#selectHead .playerSelect{font-size:4.6cqh;letter-spacing:.22em;transform:none;
+ background:linear-gradient(180deg,#fff8e1,#ffd54f 55%,#ff8f3d);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(.4cqh .4cqh 0 #4a1500)}
+.insertCoin{position:absolute;z-index:8;top:1.8cqh;right:2.5cqw;color:#ff8f3d;
+ font-size:3.4cqh;letter-spacing:.16em;text-shadow:.35cqh .35cqh 0 #4a1500;
+ animation:blink 1.15s steps(2,end) infinite;pointer-events:none}
+#backBtn{display:none}
+#leftCol{top:0;bottom:0;width:100cqw;background:none;border:0;box-shadow:none;pointer-events:none}
+#pvPlate{position:absolute;left:0;bottom:0;width:21cqw;height:44cqh;background:none;border:0;overflow:visible}
+#pvPlate::after{display:none}
+#pvImg{top:auto;bottom:0;left:0;right:auto;width:21cqw;height:43cqh;align-items:flex-end}
+#pvImg img.portrait{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+#pvDesc{left:2.2cqw;bottom:50.5cqh;color:#4dd0e1;font-size:4.2cqh;letter-spacing:.1em;
+ text-shadow:.35cqh .35cqh 0 #00263a}
+#pvName{left:2.2cqw;bottom:44.5cqh;color:#ff8f3d;font-size:4.6cqh;letter-spacing:.08em;
+ text-shadow:.4cqh .4cqh 0 #4a1500;transform:none}
+#gridWrap{position:absolute;left:21.5cqw;top:63cqh;width:45cqw;height:30cqh;padding:0;background:none;pointer-events:auto}
+#grid{height:100%;gap:.45cqh}
+.slot{border:.35cqh solid #101010;background:#00077c}
+.slot .th{background:#00077c}
+.slot .th img.portrait{object-position:50% 12%}
+.slot .nm{display:none}
+.slot.sel{border-color:#ffe135;box-shadow:0 0 0 .35cqh #d90429}
+.slot.sel::before{display:none}
+.slot.locked{border-color:#101010}
+.slot.locked .th{background:#00004d;align-items:center}
+.lock{font-size:7cqh;color:#5c6bc0;text-shadow:.4cqh .4cqh 0 #000;margin:0}
+#recLine{display:none}
+#pvSpeech{left:22cqw;right:auto;width:auto;max-width:44cqw;top:auto;bottom:95cqh;
+ background:none;border:0;box-shadow:none;color:#ffe135;font-size:3cqh;letter-spacing:.06em;
+ text-align:left;text-shadow:.35cqh .35cqh 0 #4a1500;padding:0}
+#pvSpeech::after{display:none}
+#serviceBar{left:auto;right:1.5cqw;bottom:1.2cqh;height:auto;width:auto;background:none;border:0;
+ gap:.7cqw;padding:0;overflow:visible}
+#selectPrompt{display:none}
+#serviceBar button{font-size:1.9cqh;color:#8fa8ff;padding:.4cqh .3cqw;text-shadow:.3cqh .3cqh 0 #000}
+#serviceBar button::before{display:none}
+#serviceBar button.sel,#serviceBar button:hover,#serviceBar button:focus-visible{background:none;color:#ffe135;border-left-color:transparent}
+.serviceSep{display:none}
+#coinLine{display:none}
+/* VS */
+#vsUI{background:#00077c}
+.vsCard{width:50cqw;padding-bottom:0;justify-content:center}
+.vsCard img{height:calc(46cqh*var(--vsS,1));width:auto;max-width:30cqw;object-fit:cover;object-position:50% 0;filter:none}
+.vsSide{display:none}
+.vsName{bottom:16cqh;font-size:5.2cqh;color:#ff8f3d;letter-spacing:.14em;
+ text-shadow:.4cqh .4cqh 0 #4a1500;transform:none}
+#vsPCard .vsName{left:0;right:0;text-align:center}
+#vsCCard .vsName{left:0;right:0;text-align:center}
+.vsCenter{position:absolute;left:50%;bottom:9cqh;transform:translateX(-50%);width:auto;z-index:5}
+.vsMid{font-size:12cqh;font-style:italic;color:#ffe135;-webkit-text-stroke:.5cqh #d90429;
+ text-shadow:.6cqh .6cqh 0 #7f0000;transform:rotate(-3deg);position:relative}
+.vsMid::before{content:"";position:absolute;inset:-38% -30%;z-index:-1;background:#e01e26;
+ clip-path:polygon(50% 0,58% 22%,78% 6%,76% 30%,100% 30%,84% 48%,100% 66%,78% 68%,86% 94%,64% 80%,52% 100%,42% 80%,18% 96%,24% 70%,0 72%,16% 52%,0 34%,24% 32%,16% 8%,38% 22%)}
+#vsStage{display:none}
+
+/* Round 4.1 fixes: cutout portraits, smaller map, label positions */
+#worldSvg{left:14cqw;top:8.5cqh;width:72cqw;height:49cqh}
+#selectUI .mapLabel.singapore{left:48.5%!important;top:41.5%}
+#pvImg{overflow:visible;align-items:flex-end;justify-content:flex-start}
+#pvImg img.portrait{width:auto;height:43cqh;object-fit:contain}
+.slot .th{align-items:flex-end;justify-content:center;background:#00077c}
+.slot .th img.portrait{width:auto;height:100%;object-fit:contain}
+.vsCard img{height:calc(54cqh*var(--vsS,1));max-width:34cqw;object-fit:contain}
+.vsMid{font-size:10.5cqh}
+.vsMid::before{inset:-24% -20%}
+#titleCard .logo span{text-shadow:none}
+
+/* Round 4.2: grid faces fill cells like reference */
+.slot .th{align-items:flex-start}
+.slot .th img.portrait{transform:translateY(-4%)}
+#selectUI .mapLabel.singapore{left:52.5%!important;top:44%}
+
+/* Round 4.3: closer proportions to reference */
+#worldSvg{left:17cqw;top:10cqh;width:66cqw;height:44cqh}
+.vsCard img{height:calc(62cqh*var(--vsS,1))}
+.vsName{bottom:12.5cqh}
+.vsCenter{bottom:5.5cqh}
+
+/* Round 4.4: normalized portraits — full faces, regular framing, narrow size steps */
+.slot .th{align-items:center;justify-content:center}
+.slot .th img.portrait{transform:none;object-fit:contain}
+#pvImg img.portrait{object-fit:contain}
+.vsCard img{max-width:40cqw;object-fit:contain}
+/* Round 4.2: pixel portraits stay chunky */
+img.portrait,#vsPImg,#vsCImg{image-rendering:pixelated}
+
+/* ===== ROUND 4.3 LAYOUT: measured against SF2 reference frames (640x360) =====
+   Ref boxes (% of frame): title logo y13.9-60.8, edition y63.9-69.2, push y75-80.3,
+   copyright y83.3-88.6, credit x77.2-95.8 y91.7-96.9. Select: PLAYER SELECT
+   x33.4-65.5 y2.2-10.8, INSERT COIN x65.6-95.8 y0-8.1, map x13-87 y11-58.5,
+   1P y43-50, name y51-59, big portrait x0-23.3 y55.6-100, grid x21.9-74.8(6col)
+   y64-93.2 cell 8.8x14.6. VS: portraits y13.3-70.6, names y70.8-78.9,
+   VS burst x35-71.2 y69.4-91.9, INSERT COIN x65.2-96.1 y0-8.9. */
+/* TITLE */
+#titleCard .pre{top:11.5cqh;font-size:4.4cqh}
+#titleCard .logo{top:16.5cqh;font-size:24.5cqh;line-height:.9}
+#titleCard .edition{top:63.8cqh;font-size:4.2cqh;letter-spacing:.18em;padding:0}
+#titleCard .tap{bottom:auto;top:74.8cqh;font-size:4.6cqh;letter-spacing:.14em}
+#titleCard .copy{bottom:auto;top:83.2cqh;font-size:4.3cqh;letter-spacing:.22em}
+#titleCard .coinLine{right:4.2cqw;bottom:3cqh;font-size:4.4cqh;letter-spacing:.12em}
+/* SELECT header: SF2-size lettering */
+#selectHead{top:1.8cqh}
+#selectHead .playerSelect{font-size:7.6cqh;letter-spacing:.02em;line-height:1.05;transform:scaleX(.56)}
+.insertCoin{top:.6cqh;right:4.2cqw;font-size:6.6cqh;letter-spacing:.1em;line-height:1.05}
+/* SELECT map at reference box */
+#worldSvg{left:13cqw;top:11cqh;width:74cqw;height:50cqh}
+.mapLabel{font-size:2.6cqh}
+#selectUI .mapLabel.singapore{left:52.8%!important;top:47.7%}
+/* 1P / name at reference size+place */
+#pvDesc{left:2.8cqw;bottom:auto;top:-12.6cqh;font-size:6cqh;letter-spacing:.06em;line-height:1.05}
+#pvName{left:2.2cqw;bottom:auto;top:-4.6cqh;font-size:7cqh;line-height:1.05}
+/* big portrait: reference box x0-23.3 y55.6-100 */
+#pvPlate{width:23.3cqw;height:44.4cqh}
+#pvImg{width:23.3cqw;height:44.4cqh}
+#pvImg img.portrait{height:44.4cqh}
+/* grid: SF2 cell size/aspect + anchor; 4 cols ends at x57.3, empty blue right */
+#gridWrap{left:21.9cqw;top:64cqh;width:35.4cqw;height:29.2cqh}
+#grid{gap:.35cqh}
+.slot .th img.portrait{transform:scale(1.32);transform-origin:50% 58%}
+/* speech line in empty blue band below map, clear of PLAYER SELECT */
+#pvSpeech{left:57cqw;bottom:auto;top:59.3cqh;max-width:41cqw;font-size:3.1cqh;white-space:nowrap}
+/* VS at reference boxes */
+#vsUI{align-items:flex-start}
+.vsCard{width:50cqw;height:100%;justify-content:flex-start;padding-top:13.3cqh}
+.vsCard img{height:calc(57.3cqh*var(--vsS,1));max-width:44cqw}
+.vsName{bottom:auto;top:70.8cqh;font-size:7cqh;line-height:1.1}
+.vsCenter{bottom:15cqh}
+.vsMid{font-size:15cqh}
+@media (max-height:430px){
+ #titleCard .logo{font-size:24.5cqh}
+ .vsCard img{height:calc(57.3cqh*var(--vsS,1))}
+ .vsName{font-size:7cqh}
+}
+</style></head><body><div id="wrap"><div id="gameBox"><div id="introUI"><div id="titleCard" class="slam"><div class="arcadeHud"><span>1P&nbsp;&nbsp;000000</span><span>HI-SCORE&nbsp;&nbsp;1432500</span><span class="hudCoin">INSERT COIN</span></div><img id="titleP1" class="titleFighter" alt=""><img id="titleP2" class="titleFighter" alt=""><div class="pre">IAN &middot; NOAH</div><div class="logo"><span class="arcadeWord">CHIBI</span><span class="arcadeWord">FIGHTERS</span></div><div class="edition">FAMILY CHAMPIONSHIP EDITION</div><div class="tap">PUSH 1P START.</div><div class="copy">&copy;KIM FAMILY&nbsp;&nbsp;2026</div><div class="coinLine">CREDIT= 1</div></div></div>
 <canvas id="cv" width="960" height="540"></canvas>
-<div id="homeUI"><h1>IAN · NOAH<br>CHIBI FIGHTERS</h1><div class="coins">🪙 <span id="coinHome">0</span> Coins</div>
-<button class="menuBtn" id="mArcade">🕹️ Arcade Mode</button>
-<button class="menuBtn" id="mVs">🥊 Versus Mode</button>
-<button class="menuBtn" id="m2p">👥 2P Versus</button>
-<button class="menuBtn alt" id="mStory">📖 Story</button>
-<button class="menuBtn alt" id="mTrain">🎯 Training</button>
-<button class="menuBtn alt" id="mShop">🛒 Shop</button>
-<button class="menuBtn alt" id="mRec">📊 Records</button></div>
-<div id="selectUI" class="hidden"><div id="worldMap"><div id="mapPin"></div><div id="mapTag">WORLD WARRIOR TOUR &middot; SINGAPORE</div></div><button id="backBtn">← Menu</button><div id="leftCol"><h1>SELECT <span>YOUR FIGHTER</span></h1><p class="sub">POCKET CHIBI FIGHTER · Pick your fighter</p><div id="grid"></div><div id="recLine"></div></div>
-<div id="rightCol"><div id="pvScroll"><div id="pvImg"></div><div id="pvName">IAN</div><p id="pvDesc"></p><div id="pvStats"></div><div id="modeRow"><button class="modeBtn sel" data-mode="vs">Versus</button><button class="modeBtn" data-mode="arcade">Arcade</button><button class="modeBtn" data-mode="training">Training</button></div></div><button id="fightBtn">▶ Start Fight</button></div></div>
-<div id="vsUI" class="hidden"><div class="vsHalf vsLeft"></div><div class="vsHalf vsRight"></div><div class="vsCard"><div class="vsSide" id="vsPSide">PLAYER 1</div><img id="vsPImg" alt=""><div class="vsName" id="vsPName"></div></div><div class="vsCenter"><div class="vsMid">VS</div><div id="vsStage">STAGE: GESS ATRIUM</div></div><div class="vsCard"><div class="vsSide" id="vsCSide">CPU</div><img id="vsCImg" alt=""><div class="vsName" id="vsCName"></div></div></div>
+<div id="selectUI" class="hidden"><div id="worldMap"><img id="worldSvg" src="assets/sf2-map.png" alt="">
+<div class="mapLabel" style="left:75.8%;top:24.0%">U.S.A.</div><div class="mapLabel" style="left:80.3%;top:49.9%">BRAZIL</div><div class="mapLabel" style="left:11.9%;top:25.0%">SPAIN</div><div class="mapLabel" style="left:30.9%;top:18.6%">U.S.S.R.</div><div class="mapLabel" style="left:41.0%;top:27.2%">CHINA</div><div class="mapLabel" style="left:34.3%;top:35.8%">INDIA</div><div class="mapLabel" style="left:41.0%;top:41.2%">THAILAND</div><div class="mapLabel" style="left:54.5%;top:25.0%">JAPAN</div><div class="mapLabel singapore" style="left:48.5%;top:41.5%">SINGAPORE</div><div id="mapPin"></div><div id="mapTag">WORLD WARRIOR TOUR &middot; SINGAPORE</div></div><div class="insertCoin">INSERT COIN</div><button id="backBtn">&#9664; TITLE</button><div id="selectHead"><div class="playerSelect arcadeWord">PLAYER SELECT</div></div><div id="leftCol"><div id="pvPlate"><div id="pvStats"></div><div id="pvImg"></div><p id="pvDesc"></p><div id="pvName">1P IAN</div></div><div id="gridWrap"><div id="grid"></div><div id="recLine"></div></div></div>
+<div id="pvSpeech"></div><div id="serviceBar" aria-label="Game mode and services">
+<span id="selectPrompt">CHOOSE YOUR FIGHTER</span>
+<button class="modeBtn" data-mode="arcade">ARCADE</button>
+<button class="modeBtn" data-mode="vs">VERSUS</button>
+<button class="modeBtn" data-mode="versus2p">2P</button>
+<button class="modeBtn" data-mode="story">STORY</button>
+<button class="modeBtn" data-mode="training">TRAINING</button>
+<span class="serviceSep"></span>
+<button class="serviceBtn" id="mShop">SHOP</button>
+<button class="serviceBtn" id="mRec">RECORDS</button>
+<span id="coinLine">COINS <span id="coinHome">0</span></span>
+</div></div>
+<div id="vsUI" class="hidden"><div class="insertCoin">INSERT COIN</div><div class="arcadeHud"><span>1P&nbsp;&nbsp;000000</span><span>HI-SCORE&nbsp;&nbsp;1432500</span><span class="hudCoin">INSERT COIN</span></div><div class="vsCard" id="vsPCard"><div class="vsSide" id="vsPSide">PLAYER 1</div><img id="vsPImg" alt=""><div class="vsName" id="vsPName"></div></div><div class="vsCenter"><div class="vsMid">VS</div></div><div class="vsCard" id="vsCCard"><div class="vsSide" id="vsCSide">CPU</div><img id="vsCImg" alt=""><div class="vsName" id="vsCName"></div></div><div id="vsStage">GESS ATRIUM &middot; SINGAPORE</div></div>
 <div id="storyUI" class="hidden"><div id="storyBox"><div class="who" id="storyWho"></div><div id="storyText"></div><div class="btns"><button class="skip" id="storySkip">SKIP</button><button id="storyNext">Next ▶</button></div></div></div>
-<div id="shopUI" class="panel hidden"><div class="panelCard"><h3>🛒 Shop <span style="float:right">🪙 <span id="coinShop">0</span></span></h3>
-<div class="row"><span>⚡ Start Gauge MAX<br><small>Full super gauge from the start of every round</small></span><button id="buyGauge" style="border:0;border-radius:8px;padding:8px 10px;font-weight:900;background:#f59e0b;color:#fff;cursor:pointer">300 Coins</button></div>
-<div class="row"><span>🧤 Power Glove<br><small>My attack +10%</small></span><button id="buyPower" style="border:0;border-radius:8px;padding:8px 10px;font-weight:900;background:#f59e0b;color:#fff;cursor:pointer">500 Coins</button></div>
-<button class="closeBtn" id="shopClose">Close</button></div></div>
-<div id="attendUI" class="panel hidden"><div class="panelCard" style="text-align:center"><h3>🎁 Daily Reward</h3><p style="margin:8px 0">Today's daily reward <b>+100 coins</b>!</p><button class="closeBtn" id="attendOk">Claim</button></div></div>
-<div id="recUI" class="panel hidden"><div class="panelCard"><h3>📊 Records</h3><div id="recBody"></div><button class="closeBtn" id="recClose">Close</button></div></div>
+<div id="shopUI" class="panel hidden"><div class="panelCard"><h3>Shop <span style="float:right">COINS <span id="coinShop">0</span></span></h3>
+<div class="row"><span>Start Gauge MAX<br><small>Full super gauge from the start of every round</small></span><button id="buyGauge" style="border:0;border-radius:8px;padding:8px 10px;font-weight:900;background:#f59e0b;color:#fff;cursor:pointer">300 Coins</button></div>
+<div class="row"><span>Power Glove<br><small>My attack +10%</small></span><button id="buyPower" style="border:0;border-radius:8px;padding:8px 10px;font-weight:900;background:#f59e0b;color:#fff;cursor:pointer">500 Coins</button></div>
+<div class="row" id="dailyRow"><span>Daily Bonus<br><small>+100 coins, once a day</small></span><button id="claimDaily" style="border:0;border-radius:0;padding:8px 10px;font-weight:900;background:#ffd21f;color:#111827;cursor:pointer">CLAIM</button></div><button class="closeBtn" id="shopClose">Close</button></div></div>
+<div id="attendUI" class="panel hidden"><div class="panelCard" style="text-align:center"><h3>Daily Bonus</h3><p style="margin:8px 0">DAILY BONUS <b>+100 COINS</b></p><button class="closeBtn" id="attendOk">Claim</button></div></div>
+<div id="recUI" class="panel hidden"><div class="panelCard"><h3>Records</h3><div id="recBody"></div><button class="closeBtn" id="recClose">Close</button></div></div>
 <div id="controls" class="hidden"><div id="joyZone"></div><div id="joy"><div id="knob">↔</div></div><div id="joyZone2"></div><div id="joy2"><div id="knob2">↔</div></div><div class="btns"><button class="act" id="bPunch">Punch</button><button class="act" id="bKick">Kick</button><button class="act" id="bSpec">Special</button><button class="act" id="bGuard">Guard</button></div><div id="pad1" class="pad hidden"><button class="pbtn" id="p1Punch">Punch</button><button class="pbtn" id="p1Kick">Kick</button><button class="pbtn" id="p1Spec">Special</button><button class="pbtn" id="p1Guard">Guard</button></div><div id="pad2" class="pad hidden"><button class="pbtn" id="p2Punch">Punch</button><button class="pbtn" id="p2Kick">Kick</button><button class="pbtn" id="p2Spec">Special</button><button class="pbtn" id="p2Guard">Guard</button></div></div>
 <div id="winUI" class="hidden"><div id="winKicker">WINNER</div><div id="winName"></div><div id="winQuote"></div><div id="winTally"></div></div>
 <div id="topBtns"><button id="btnSet">Controls</button><button id="btnHome">Back to Select</button><button id="btnRematch">Rematch</button></div>
@@ -212,7 +632,7 @@ h1{margin:0;font-size:22px;letter-spacing:.5px}h1 span{color:#facc15}#leftCol h1
 <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="setSound"> Sound &amp; music</label>
 <div style="margin-top:10px;line-height:1.7;color:#334155">Move List<br>· Tap Punch/Kick = Light attack · Hold Punch/Kick = Heavy attack<br>· Crouch + Punch/Kick = Low attack / Low sweep<br>· Double-tap forward/back = Dash / Backdash (invincible)<br>· ↓ then ← + Kick = Spinning Kick (IAN: 1 heavy knockdown hit · NOAH: multi-hit, no knockdown)<br>· Punch + Kick together = Throw (break it with Guard timing)<br>· Tap forward at the moment of impact = Parry (no damage + gauge)<br>· Hold Special to charge, Lv3 + 50 gauge = EX<br>· At 100 gauge, tap Special briefly = Super Combo<br>· Keep getting hit and you get dizzy (DIZZY); blocking still takes chip damage<br>· 2P: P1 = WASD + JKL / P2 = Arrow keys + , . /</div>
 <button id="setClose">Close</button></div>
-</div></div><div id="rotate">📱 Please rotate your phone<br><span style="font-size:14px;color:#94a3b8">This is a landscape game</span></div>
+</div></div><div id="rotate">Please rotate your phone<br><span style="font-size:14px;color:#94a3b8">This is a landscape game</span></div>
 <script>
 /* ===== v21 assets: external WebP frames, lazy-loaded per character =====
    48 frames/character on a uniform 512x512 logical canvas (anchor 256,492).
@@ -261,11 +681,11 @@ const CHARS=[
 const VIS_FRAC={ian:.838,noah:.840,eunjin:.913,seonguk:.938};
 function visH(o){return o.c.h*(VIS_FRAC[o.c.id]||.85)}
 function headY(o,pad){return o.y-visH(o)-(pad||24)}
-const UI_SCALE={seonguk:1,eunjin:.962,ian:.953,noah:.828};
-let gameMode='vs';
+const UI_SCALE={seonguk:1,eunjin:.962,ian:.953,noah:.828};const HIER={seonguk:1,eunjin:.94,ian:.86,noah:.74};
+let gameMode='arcade';
 let REC={w:0,l:0,streak:0};try{const rv=JSON.parse(localStorage.getItem('pchibi-rec'));if(rv)REC=rv}catch(e){}
 function saveRec(){try{localStorage.setItem('pchibi-rec',JSON.stringify(REC))}catch(e){}updRec()}
-function updRec(){document.getElementById('recLine').textContent=`Record: ${REC.w}W ${REC.l}L · ${REC.streak>0?REC.streak+' win streak':''}`}
+function updRec(){document.getElementById('recLine').textContent=`RECORD ${REC.w}W ${REC.l}L${REC.streak>0?' · '+REC.streak+' WIN STREAK':''}`}
 function recordMatch(playerWon){if(matchRecorded)return;matchRecorded=true;if(playerWon){REC.w++;REC.streak++}else{REC.l++;REC.streak=0}saveRec()}
 let arcadeStage=1, matchRecorded=false;
 const DRILLS=[{t:'Land 5 punches/kicks',need:5,kind:'hit'},{t:'Land 1 special',need:1,kind:'special'},{t:'Block 3 times with Guard',need:3,kind:'guard'}];
@@ -276,20 +696,19 @@ if(!REC.best)REC.best=0;
 function updCoins(){document.getElementById('coinHome').textContent=COINS;document.getElementById('coinShop').textContent=COINS;try{localStorage.setItem('pchibi-coins',COINS);localStorage.setItem('pchibi-items',JSON.stringify(ITEMS))}catch(e){}updShop()}
 function addCoins(n){COINS+=n;updCoins()}
 function updShop(){const g=document.getElementById('buyGauge'),pw=document.getElementById('buyPower');if(!g)return;g.textContent=ITEMS.gauge?'Owned ✓':'300 Coins';pw.textContent=ITEMS.power?'Owned ✓':'500 Coins';g.disabled=ITEMS.gauge;pw.disabled=ITEMS.power}
-function showSelect(m){gameMode=m;p1sel=null;p2sel=null;document.getElementById('modeRow').style.display=(m==='versus2p'?'none':'flex');document.querySelectorAll('.modeBtn').forEach(x=>x.classList.toggle('sel',x.dataset.mode===m));document.getElementById('homeUI').classList.add('hidden');document.getElementById('selectUI').classList.remove('hidden');document.getElementById('storyUI').classList.add('hidden');document.getElementById('vsUI').classList.add('hidden')}
-document.getElementById('mArcade').onclick=()=>{sfx('confirm');showSelect('arcade')};
-document.getElementById('mVs').onclick=()=>{sfx('confirm');showSelect('vs')};
-document.getElementById('m2p').onclick=()=>{sfx('confirm');showSelect('versus2p')};
-document.getElementById('mTrain').onclick=()=>{sfx('confirm');showSelect('training')};
-document.getElementById('mShop').onclick=()=>{document.getElementById('shopUI').classList.remove('hidden');updCoins()};
-document.getElementById('mRec').onclick=()=>{document.getElementById('recBody').innerHTML=`<div class="row"><span>Wins / Losses</span><b>${REC.w}W ${REC.l}L</b></div><div class="row"><span>Current win streak</span><b>${REC.streak}</b></div><div class="row"><span>Best arcade stage</span><b>${REC.best||0} / 8</b></div><div class="row"><span>Coins</span><b>🪙 ${COINS}</b></div>`;document.getElementById('recUI').classList.remove('hidden')};
+function showSelect(m){gameMode=m||gameMode||'arcade';p1sel=null;p2sel=null;armedId=null;const sp=document.getElementById('pvSpeech');if(sp)sp.classList.remove('show');document.querySelectorAll('#serviceBar .modeBtn').forEach(x=>x.classList.toggle('sel',x.dataset.mode===gameMode));document.getElementById('selectPrompt').textContent=gameMode==='versus2p'?'PLAYER 1 — CHOOSE':'CHOOSE YOUR FIGHTER';buildGrid();pv();document.getElementById('introUI').classList.add('hidden');document.getElementById('selectUI').classList.remove('hidden');document.getElementById('storyUI').classList.add('hidden');document.getElementById('vsUI').classList.add('hidden')}
+function confirmFighter(){sfx('confirm');if(gameMode==='versus2p'){if(p1sel&&p2sel)beginMatch();return}startMatch()}
+document.getElementById('mShop').onclick=()=>{document.getElementById('shopUI').classList.remove('hidden');updCoins();updDaily()};
+document.getElementById('mRec').onclick=()=>{document.getElementById('recBody').innerHTML=`<div class="row"><span>Wins / Losses</span><b>${REC.w}W ${REC.l}L</b></div><div class="row"><span>Current win streak</span><b>${REC.streak}</b></div><div class="row"><span>Best arcade stage</span><b>${REC.best||0} / 8</b></div><div class="row"><span>Coins</span><b>${COINS}</b></div>`;document.getElementById('recUI').classList.remove('hidden')};
 document.getElementById('shopClose').onclick=()=>document.getElementById('shopUI').classList.add('hidden');
 document.getElementById('recClose').onclick=()=>document.getElementById('recUI').classList.add('hidden');
 document.getElementById('buyGauge').onclick=()=>{if(!ITEMS.gauge&&COINS>=300){COINS-=300;ITEMS.gauge=true;snd(880,.12)}updCoins()};
 document.getElementById('buyPower').onclick=()=>{if(!ITEMS.power&&COINS>=500){COINS-=500;ITEMS.power=true;snd(880,.12)}updCoins()};
-try{const today=new Date().toDateString();if(localStorage.getItem('pchibi-lastday')!==today){localStorage.setItem('pchibi-lastday',today);setTimeout(()=>document.getElementById('attendUI').classList.remove('hidden'),600)}}catch(e){}
-document.getElementById('attendOk').onclick=()=>{addCoins(100);document.getElementById('attendUI').classList.add('hidden');snd(880,.15)};
-document.getElementById('backBtn').onclick=()=>{document.getElementById('selectUI').classList.add('hidden');document.getElementById('homeUI').classList.remove('hidden')};
+function dailyReady(){try{return localStorage.getItem('pchibi-lastday')!==new Date().toDateString()}catch(e){return false}}
+function updDaily(){const r=document.getElementById('dailyRow');if(r)r.style.display=dailyReady()?'flex':'none'}
+document.getElementById('claimDaily').onclick=()=>{if(!dailyReady())return;try{localStorage.setItem('pchibi-lastday',new Date().toDateString())}catch(e){}addCoins(100);updDaily();snd(880,.15)};
+document.getElementById('attendOk').onclick=()=>document.getElementById('attendUI').classList.add('hidden');updDaily();
+document.getElementById('backBtn').onclick=()=>{document.getElementById('selectUI').classList.add('hidden');document.getElementById('introUI').classList.remove('hidden')};
 /* Story */
 function storyStages(pc,cc){const kn={ian:'Ian',noah:'Noah',eunjin:'Eunjin',seonguk:'Seonguk'};const pn=kn[pc.id]||pc.name,cn=kn[cc.id]||cc.name;return[
  [['Narrator',`School festival fighting tournament, round 1! Your opponent is ${cn}.`],[cn,`${pn}, no holding back!`],[pn,'Great — let\'s have the best fight ever!']],
@@ -297,12 +716,11 @@ function storyStages(pc,cc){const kn={ian:'Ian',noah:'Noah',eunjin:'Eunjin',seon
  [['Narrator','The grand final! The last fight — lunch coupons on the line!'],[cn,'This time I win for sure!'],[pn,'Come on — let\'s have the best fight ever!']]];}
 let storyIdx=0, storyStage=0, curStory=null;
 function storyShow(){const [w,t]=curStory[storyIdx];document.getElementById('storyWho').textContent=w;document.getElementById('storyText').textContent=t;document.getElementById('storyNext').textContent=storyIdx>=curStory.length-1?'Start Fight! ▶':'Next ▶'}
-function openStoryDialogue(cb){storyIdx=0;document.getElementById('homeUI').classList.add('hidden');document.getElementById('selectUI').classList.add('hidden');document.getElementById('storyUI').classList.remove('hidden');storyShow();storyDone=cb}
+function openStoryDialogue(cb){storyIdx=0;document.getElementById('selectUI').classList.add('hidden');document.getElementById('storyUI').classList.remove('hidden');storyShow();storyDone=cb}
 let storyDone=null;
-document.getElementById('mStory').onclick=()=>{sfx('confirm');showSelect('story')};
 document.getElementById('storyNext').onclick=()=>{storyIdx++;if(storyIdx>=curStory.length){document.getElementById('storyUI').classList.add('hidden');if(storyDone)storyDone()}else storyShow()};
 document.getElementById('storySkip').onclick=()=>{document.getElementById('storyUI').classList.add('hidden');if(storyDone)storyDone()};
-document.querySelectorAll('.modeBtn').forEach(b=>{b.onclick=()=>{gameMode=b.dataset.mode;document.querySelectorAll('.modeBtn').forEach(x=>x.classList.toggle('sel',x===b));snd(650,.05)}});
+document.querySelectorAll('#serviceBar .modeBtn').forEach(b=>{b.onclick=()=>{sfx('select');showSelect(b.dataset.mode)}});
 /* ---------- Screen fit (landscape 16:9) ---------- */
 const box=document.getElementById('gameBox'),cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 function fit(){const W=innerWidth,H=innerHeight;let w=W,h=W*9/16;if(h>H){h=H;w=H*16/9}box.style.width=w+'px';box.style.height=h+'px'}
@@ -528,13 +946,13 @@ function startBGM(){
 function stopBGM(){if(bgmTimer){clearInterval(bgmTimer);bgmTimer=null}}
 addEventListener('pointerdown',()=>{ensureAudio(true);startBGM()},{capture:true});
 addEventListener('keydown',()=>{ensureAudio(true);startBGM()},{capture:true});
-function announce(t){
+function announce(t,pitch){
  if(!SET.voice||SET.sound===false)return;
  try{
   if(!('speechSynthesis'in window))return;
   speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(t);
-  u.lang='en-US';u.rate=.98;u.pitch=.65;u.volume=1;
+  u.lang='en-US';u.rate=.98;u.pitch=pitch||.65;u.volume=1;
   const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
   const deep=vs.find(v=>/male|david|daniel|google uk english male/i.test(v.name))||vs[0];
   if(deep)u.voice=deep;
@@ -574,15 +992,36 @@ window.__fighterAudio={
 /* ---------- Select screen ---------- */
 let selected=CHARS[0];let p1sel=null,p2sel=null;
 const grid=document.getElementById('grid');
-function buildGrid(){const pin=document.getElementById('mapPin');if(pin)document.getElementById('worldMap').appendChild(pin);grid.innerHTML="";CHARS.forEach(c=>{const d=document.createElement('div');d.className='slot'+((gameMode==='versus2p'?(p1sel&&p1sel.id===c.id):selected.id===c.id)?' sel':'');d.innerHTML=`<div class="th"><img src="${frameURL(c.id,'idle1')}" style="transform:scale(${UI_SCALE[c.id]});transform-origin:50% 100%"></div><div class="nm">${c.name}</div><div class="rl">${({ian:'Ryu style',noah:'Ken style',eunjin:'Chun-Li style',seonguk:'Guile style'})[c.id]}</div>`;d.onclick=()=>{sfx('select');if(gameMode==='versus2p'){if(!p1sel){p1sel=c;selected=c}else{p2sel=c;buildGrid();beginMatch();return}}else{selected=c}buildGrid();pv();if(gameMode==='versus2p')document.getElementById('recLine').textContent=!p1sel?'🎮 Pick your P1 fighter':'🎮 Pick your P2 fighter'};grid.appendChild(d)});
- for(let i=0;i<4;i++){const d=document.createElement('div');d.className='slot';d.innerHTML=`<div class="th"><div class="lock">?</div></div><div class="nm" style="color:#64748b">???</div><div class="rl">COMING SOON</div>`;grid.appendChild(d)}}
-function pv(){loadChar(selected.id);const pin=document.getElementById('mapPin');const selSlot=document.querySelector('#grid .slot.sel');if(pin&&selSlot){selSlot.appendChild(pin);pin.style.left='auto';pin.style.right='8px';pin.style.top='14px'}const tag=document.getElementById('mapTag');if(tag&&tag.parentElement.id!=='selectUI')document.getElementById('selectUI').appendChild(tag);if(tag)tag.textContent='WORLD WARRIOR TOUR · '+selected.name+' · SINGAPORE';document.getElementById('pvName').textContent=selected.name;document.getElementById('pvDesc').textContent=selected.desc;document.getElementById('pvImg').innerHTML=`<img src="${frameURL(selected.id,'idle1')}" style="height:${Math.round(UI_SCALE[selected.id]*100)}%">`;
- const atk=Math.round(selected.atk/1.2*100),def=Math.round(selected.maxHp/1.2),spd=Math.round(selected.spd/1.15*100),sp=selected.type==='flame'?'Special: Flaming Dash — ↓→ + Punch, or hold the Special button to charge (max Lv3)':'Special: Energy Bolt — ↓→ + Punch, or hold the Special button to charge (max Lv3)';
- const quote=({ian:'💬 "I\'ll protect the lunch coupons!" · Power fighter who loves his gi',noah:'💬 "Fast as fire, all the way!" · Dash fighter proud of his speed',eunjin:'💬 "Take Mom\'s Kikoken!" · Balanced fighter with flashy multi-kicks',seonguk:'💬 "Sonic Boom from Dad!" · Power fighter with one heavy hit'})[selected.id];
- document.getElementById('pvStats').innerHTML=`<div style="font-size:11px;color:#e0e7ff;font-weight:800;margin-bottom:4px">${quote}</div>`+[['ATK',atk],['DEF',def],['SPD',spd],['HP',selected.maxHp]].map(([k,v])=>`<div class="statRow"><span style="width:30px">${k}</span><div class="bar"><i style="width:${Math.min(100,v)}%"></i></div><span>${v}</span></div>`).join('')+`<div style="font-size:11px;color:#fde68a;font-weight:800;margin-top:5px">${sp}</div>`}
+const LINES={ian:"I train every day. Let's go!",noah:"Hehe! Catch me if you can!",eunjin:"Grace and power \u2014 watch closely.",seonguk:"Stand tall. No backing down!"};
+const LINE_PITCH={ian:1.1,noah:1.55,eunjin:1.25,seonguk:.6};
+let armedId=null;
+/* Normalized 900x900 portraits (make_norm.py): eye line + face size aligned in
+   asset space; display steps narrowed per Seonguk (100/97/94/91) so Noah does
+   not read much smaller than Ian. Fight-sprite hierarchy (HIER) unchanged. */
+const PORTRAIT_SCALE={seonguk:1,eunjin:.97,ian:.94,noah:.91};
+function portraitURL(id){return 'assets/portraits/'+id+'-pixelnorm.png'}
+function portraitGridURL(id){return 'assets/portraits/'+id+'-pixelnormgrid.png'}
+function speakLine(c){const el=document.getElementById('pvSpeech');el.textContent='\u201C'+LINES[c.id]+'\u201D';el.classList.remove('show');void el.offsetWidth;el.classList.add('show');sfx('select');announce(LINES[c.id],LINE_PITCH[c.id])}
+function pickFighter(c){
+ if(armedId===c.id){ /* second click: confirm */
+  armedId=null;document.getElementById('pvSpeech').classList.remove('show');
+  if(gameMode==='versus2p'){
+   if(!p1sel){p1sel=c;selected=c;buildGrid();pv();document.getElementById('selectPrompt').textContent='PLAYER 2 \u2014 CHOOSE';return}
+   if(!p2sel){p2sel=c;selected=c;buildGrid();pv();confirmFighter();return}
+  }
+  confirmFighter();return;
+ }
+ /* first click: focus + line */
+ selected=c;armedId=c.id;buildGrid();pv();speakLine(c);
+ document.getElementById('selectPrompt').textContent='TAP AGAIN TO FIGHT!';
+}
+function buildGrid(){grid.innerHTML="";CHARS.forEach(c=>{const d=document.createElement('div');d.className='slot'+((gameMode==='versus2p'?(p1sel&&p1sel.id===c.id):selected.id===c.id)?' sel':'')+(armedId===c.id?' armed':'');d.setAttribute('role','button');d.setAttribute('aria-label',c.name);d.innerHTML=`<div class="th"><img class="portrait" style="height:${PORTRAIT_SCALE[c.id]*98}%" src="${portraitGridURL(c.id)}"></div><div class="nm">${c.name}</div>`;d.onmouseenter=()=>{if(selected.id===c.id)return;selected=c;armedId=null;document.getElementById('pvSpeech').classList.remove('show');buildGrid();pv()};d.onclick=()=>pickFighter(c);grid.appendChild(d)});
+ for(let i=0;i<4;i++){const d=document.createElement('div');d.className='slot locked';d.innerHTML=`<div class="th"><div class="lock">?</div></div><div class="nm">???</div>`;grid.appendChild(d)}}
+function pv(){loadChar(selected.id);const tag=document.getElementById('mapTag');if(tag)tag.textContent='WORLD WARRIOR TOUR · SINGAPORE';const who=gameMode==='versus2p'?(p1sel&&p1sel.id!==selected.id?'2P ':'1P '):'1P ';document.getElementById('pvName').textContent=selected.name;document.getElementById('pvDesc').textContent=who.trim();document.getElementById('pvImg').innerHTML=`<img class="portrait" style="height:${PORTRAIT_SCALE[selected.id]*44.4}cqh" src="${portraitURL(selected.id)}">`;
+ document.getElementById('pvStats').textContent='SPECIAL  '+({ian:'ENERGY BOLT',noah:'FLAMING DASH',eunjin:'KIKOKEN',seonguk:'SONIC BOOM'})[selected.id]}
 buildGrid();pv();updRec();
 document.getElementById('selectUI').style.background='';
-document.getElementById('homeUI').style.background=`linear-gradient(rgba(5,7,15,.72),rgba(5,7,15,.72)), url(assets/stage-main.webp) center/cover`;updCoins();
+updCoins();
 /* ---------- Battle ---------- */
 const GW=960,GH=540,FLOOR=470;
 let slowUntil=0,zoomUntil=0;
@@ -596,7 +1035,7 @@ function startMatch(){if(gameMode==='versus2p'){if(p1sel&&p2sel)beginMatch();ret
 function pickCpu(pc){const o=CHARS.filter(c=>c.id!==pc.id);return o[Math.floor(Math.random()*o.length)]}function beginMatch(forcedCc){let pc=selected,cc=forcedCc||pickCpu(pc);if(gameMode==='versus2p'){pc=p1sel;cc=p2sel}P=mkF(pc,200,1);C=mkF(cc,760,-1);if(gameMode==='versus2p')C.isP2=true;matchRecorded=false;
  if(gameMode==='arcade'){arcadeStage=1;setupArcadeStage()}if(gameMode==='story'){C.atkMul=1+storyStage*.18;C.aiMul=1-storyStage*.12}P.atkMul=(ITEMS.power&&gameMode!=='versus2p')?1.1:1;
  document.getElementById('selectUI').classList.add('hidden');document.getElementById('controls').classList.remove('hidden');document.getElementById('topBtns').style.display='flex';const two=gameMode==='versus2p';document.getElementById('controls').classList.toggle('twoP',two);document.getElementById('pad1').classList.toggle('hidden',!two);document.getElementById('pad2').classList.toggle('hidden',!two);document.getElementById('joyZone2').style.display=two?'block':'none';mode='fight';roundNo=1;snd(520,.1);
- ceremonySeq++;hideWin();document.getElementById('vsPImg').src=frameURL(pc.id,'idle1');document.getElementById('vsCImg').src=frameURL(cc.id,'idle1');document.getElementById('vsPImg').style.setProperty('--vsS',UI_SCALE[pc.id]);document.getElementById('vsCImg').style.setProperty('--vsS',UI_SCALE[cc.id]);document.getElementById('vsPName').textContent=pc.name;document.getElementById('vsCName').textContent=C.c.name;document.getElementById('vsPSide').textContent='PLAYER 1';document.getElementById('vsCSide').textContent=gameMode==='versus2p'?'PLAYER 2':'CPU';document.getElementById('vsStage').textContent='STAGE: GESS ATRIUM'+(gameMode==='arcade'?' · MATCH '+arcadeStage+' / 8':gameMode==='story'?' · STORY '+(storyStage+1)+' / 3':'');document.getElementById('vsUI').classList.remove('hidden');sfx('confirm');startCrowd();const vsT=Date.now();Promise.all([loadChar(pc.id),loadChar(cc.id)]).then(()=>{const wait=Math.max(0,1250-(Date.now()-vsT));setTimeout(()=>{document.getElementById('vsUI').classList.add('hidden');if(mode==='fight')startRound()},wait)})}
+ ceremonySeq++;hideWin();const vsCid=(C.c.id||cc.id).replace('Champion ','');document.getElementById('vsPImg').src=portraitURL(pc.id);document.getElementById('vsCImg').src=portraitURL(vsCid);document.getElementById('vsPImg').style.setProperty('--vsS',PORTRAIT_SCALE[pc.id]);document.getElementById('vsCImg').style.setProperty('--vsS',PORTRAIT_SCALE[vsCid]);document.getElementById('vsPName').textContent=pc.name;document.getElementById('vsCName').textContent=C.c.name;document.getElementById('vsPSide').textContent='PLAYER 1';document.getElementById('vsCSide').textContent=gameMode==='versus2p'?'PLAYER 2':'CPU';document.getElementById('vsStage').textContent='GESS ATRIUM · SINGAPORE'+(gameMode==='arcade'?' · MATCH '+arcadeStage+' / 8':gameMode==='story'?' · STORY '+(storyStage+1)+' / 3':'');document.getElementById('vsUI').classList.remove('hidden');sfx('confirm');startCrowd();const vsT=Date.now();Promise.all([loadChar(pc.id),loadChar(cc.id)]).then(()=>{const wait=Math.max(0,1250-(Date.now()-vsT));setTimeout(()=>{document.getElementById('vsUI').classList.add('hidden');if(mode==='fight')startRound()},wait)})}
 function setupArcadeStage(){const table=[['noah',.78,.72],['eunjin',.86,.8],['ian',.94,.88],['seonguk',1.02,.96],['noah',1.12,1.06],['eunjin',1.22,1.14],['ian',1.34,1.24],['seonguk',1.48,1.36]];
  const t=table[Math.min(arcadeStage-1,table.length-1)];let base=CHARS.find(c=>c.id===t[0]);
  if(base.id===P.c.id&&arcadeStage<8)base=CHARS.find(c=>c.id!==P.c.id);
@@ -1002,20 +1441,21 @@ document.getElementById('setHap').addEventListener('change',e=>{SET.hap=e.target
 document.getElementById('setVoice').addEventListener('change',e=>{SET.voice=e.target.checked;applySet()});
 document.getElementById('setSound').addEventListener('change',e=>{SET.sound=e.target.checked;applySet();if(SET.sound){ensureAudio(true);startBGM()}});
 applySet();
-document.getElementById('fightBtn').onclick=()=>{sfx('confirm');if(gameMode==='versus2p'){if(p1sel&&p2sel)beginMatch();return}startMatch()};
-document.getElementById('btnHome').onclick=()=>{stopCrowd();ceremonySeq++;hideWin();mode='select';fightOn=false;document.getElementById('vsUI').classList.add('hidden');document.getElementById('selectUI').classList.add('hidden');document.getElementById('controls').classList.add('hidden');document.getElementById('topBtns').style.display='none';document.getElementById('homeUI').classList.remove('hidden')};
+document.getElementById('btnHome').onclick=()=>{stopCrowd();ceremonySeq++;hideWin();mode='select';fightOn=false;document.getElementById('vsUI').classList.add('hidden');document.getElementById('selectUI').classList.add('hidden');document.getElementById('controls').classList.add('hidden');document.getElementById('topBtns').style.display='none';showSelect(gameMode)};
 document.getElementById('btnRematch').onclick=()=>{if(P)startMatch()};
-// SF2-style intro cinematic
-const introUI=document.getElementById('introUI'),introVid=document.getElementById('introVid'),titleCard=document.getElementById('titleCard'),skipIntro=document.getElementById('skipIntro');
-let introDone=false;
-function showTitle(){if(introDone)return;introDone=true;introVid.style.display='none';skipIntro.style.display='none';titleCard.classList.remove('hidden');titleCard.classList.add('slam');try{sfx('logo');hap([70,50])}catch(_){}}
-function endIntro(){introUI.classList.add('hidden');try{introVid.pause()}catch(_){}ensureAudio(true);startBGM()}
-introVid.addEventListener('ended',showTitle);
-introVid.addEventListener('error',showTitle);
-introUI.addEventListener('pointerdown',()=>{if(!introDone)showTitle();else endIntro()});
-skipIntro.addEventListener('pointerdown',e=>{e.stopPropagation();showTitle()});
+// Arcade attract/title: no intro video in the opening flow.
+const introUI=document.getElementById('introUI'),titleCard=document.getElementById('titleCard');
+let introDone=true;
+function endIntro(){ensureAudio(true);startBGM();showSelect(gameMode||'arcade')}
+introUI.addEventListener('pointerdown',endIntro);
 document.getElementById('titleP1').src=frameURL('ian','idle1');document.getElementById('titleP2').src=frameURL('noah','idle1');
-try{const pr=introVid.play();if(pr&&pr.catch)pr.catch(()=>{});}catch(_){}
-setTimeout(showTitle,3400);
-setTimeout(()=>{try{if(!introDone&&introVid.paused)introVid.play().catch(()=>{})}catch(_){}},600);
+addEventListener('keydown',e=>{
+ if(!introUI.classList.contains('hidden')){if(e.key==='Enter'||e.key===' '){e.preventDefault();endIntro()}return}
+ const sel=document.getElementById('selectUI');
+ if(!sel.classList.contains('hidden')){
+  const i=CHARS.findIndex(c=>c.id===selected.id);
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'||e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const d=(e.key==='ArrowRight'||e.key==='ArrowDown')?1:-1;selected=CHARS[(i+d+CHARS.length)%CHARS.length];armedId=null;document.getElementById('pvSpeech').classList.remove('show');sfx('select');buildGrid();pv()}
+  else if(e.key==='Enter'&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();pickFighter(selected)}
+ }
+});
 </script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script></body></html>
