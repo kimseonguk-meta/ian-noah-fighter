@@ -1,7 +1,7 @@
 {
-  "name": "IAN NOAH Chibi Fighters",
-  "short_name": "Chibi Fighters",
-  "description": "이안과 노아의 치비 격투 게임",
+  "name": "HILLVIEW FIGHTERS",
+  "short_name": "Hillview Fighters",
+  "description": "힐뷰 가족 격투 게임",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
