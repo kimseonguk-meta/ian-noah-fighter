@@ -1169,18 +1169,38 @@ function startBGM(){
  },70);
 }
 function stopBGM(){if(bgmTimer){clearInterval(bgmTimer);bgmTimer=null}}
-addEventListener('pointerdown',()=>{ensureAudio(true);startBGM()},{capture:true});
+addEventListener('pointerdown',()=>{ensureAudio(true);startBGM();if(!window.__voicePre){window.__voicePre=1;Object.values(VOICE_CLIPS).forEach(c=>{const a=new Audio('assets/voice/'+c+'.mp3');a.preload='auto'})}},{capture:true});
 addEventListener('keydown',()=>{ensureAudio(true);startBGM()},{capture:true});
+/* Pre-generated natural neural voices (Azure) — replaces robotic speechSynthesis.
+   Fallback to speechSynthesis only if a clip is missing/blocked. */
+const VOICE_CLIPS={
+ "I train every day. Let's go!":"ian-line","Hehe! Catch me if you can!":"noah-line",
+ "Grace and power \u2014 watch closely.":"eunjin-line","Stand tall. No backing down!":"seonguk-line",
+ "Hadouken!":"ian-super","Burning Attack!":"noah-super","Kikoken!":"eunjin-super","Sonic Boom!":"seonguk-super",
+ "ROUND 1":"announcer-round1","ROUND 2":"announcer-round2","ROUND 3":"announcer-round3",
+ "FIGHT!":"announcer-fight","K.O.!":"announcer-ko","TIME UP":"announcer-timeup","Champion":"announcer-champion",
+ "IAN wins":"announcer-ian-wins","NOAH wins":"announcer-noah-wins","EUNJIN wins":"announcer-eunjin-wins","SEONGUK wins":"announcer-seonguk-wins"};
+let voiceAudio=null;
 function announce(t,pitch){
  if(!SET.voice||SET.sound===false)return;
+ const clip=VOICE_CLIPS[t];
+ if(clip){
+  try{
+   if(voiceAudio){voiceAudio.pause();voiceAudio.currentTime=0}
+   voiceAudio=new Audio('assets/voice/'+clip+'.mp3');voiceAudio.volume=1;
+   const pr=voiceAudio.play();
+   if(pr&&pr.catch)pr.catch(()=>announceFallback(t,pitch));
+   return;
+  }catch(e){}
+ }
+ announceFallback(t,pitch);
+}
+function announceFallback(t,pitch){
  try{
   if(!('speechSynthesis'in window))return;
   speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(t);
   u.lang='en-US';u.rate=.98;u.pitch=pitch||.65;u.volume=1;
-  const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
-  const deep=vs.find(v=>/male|david|daniel|google uk english male/i.test(v.name))||vs[0];
-  if(deep)u.voice=deep;
   speechSynthesis.speak(u);
  }catch(e){}
 }
