@@ -753,13 +753,19 @@ img.portrait,#vsPImg,#vsCImg{image-rendering:pixelated}
 #storyIntro{position:absolute;inset:0;z-index:90;background:#000;overflow:hidden;cursor:pointer;font-family:'Archivo Black','Arial Black',Impact,sans-serif;transition:opacity .25s}
 #storyIntro.out{opacity:0;pointer-events:none}
 #storyIntro .siPanel{position:absolute;inset:0;background-size:cover;background-position:center;will-change:transform,clip-path}
-#storyIntro .siPanel.in{animation:siWipe .55s cubic-bezier(.7,0,.2,1) both,siDrift 7s ease-out .55s both}
+#storyIntro .siPanel.in{animation:siWipe .35s cubic-bezier(.7,0,.2,1) both,siZoomIn 2.4s ease-out .05s both}
+#storyIntro .siPanel.in.mv1{animation:siWipe .35s cubic-bezier(.7,0,.2,1) both,siPanL 2.4s ease-out .05s both}
+#storyIntro .siPanel.in.mv2{animation:siWipe .35s cubic-bezier(.7,0,.2,1) both,siZoomOut 2.4s ease-out .05s both}
+#storyIntro .siPanel.in.mv3{animation:siWipe .35s cubic-bezier(.7,0,.2,1) both,siPanR 2.4s ease-out .05s both}
 @keyframes siWipe{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
-@keyframes siDrift{from{transform:scale(1.06) translateX(.8%)}to{transform:scale(1.01) translateX(-.6%)}}
+@keyframes siZoomIn{from{transform:scale(1.02)}to{transform:scale(1.13) translateY(-1%)}}
+@keyframes siZoomOut{from{transform:scale(1.14)}to{transform:scale(1.03)}}
+@keyframes siPanL{from{transform:scale(1.1) translateX(1.6%)}to{transform:scale(1.1) translateX(-1.6%)}}
+@keyframes siPanR{from{transform:scale(1.1) translateX(-1.6%)}to{transform:scale(1.1) translateX(1.6%)}}
 #storyIntro .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,20,.45),transparent 26%,transparent 62%,rgba(0,0,20,.55));pointer-events:none}
 #storyIntro .bar{position:absolute;left:0;right:0;height:6.5cqh;background:#000;z-index:5}
 #storyIntro .barT{top:0}#storyIntro .barB{bottom:0}
-#siSegs{position:absolute;top:2cqh;left:4cqw;right:17cqw;display:flex;gap:.7cqw;z-index:8}
+#siSegs{position:absolute;top:2cqh;left:4cqw;right:17cqw;display:flex;gap:.35cqw;z-index:8}
 #siSegs i{flex:1;height:.9cqh;background:rgba(255,255,255,.35);border-radius:99px;overflow:hidden;position:relative}
 #siSegs i b{position:absolute;inset:0;background:#ffd21f;transform-origin:left;transform:scaleX(0)}
 #siSegs i.done b{transform:scaleX(1)}
@@ -2151,38 +2157,34 @@ addEventListener('keydown',e=>{
 });
 </script><!--STORY-INTRO-->
 <script>
-/* ===== STORY INTRO v2: THE PREQUEL — how Ian & Noah became fighters ===== */
+/* ===== STORY INTRO v3: THE PREQUEL — 21 shots, faster cuts ===== */
 (function(){
 const A='assets/story2/';
 /* sizes in art: SEONGUK 100 / EUNJIN 97 / IAN 94 / NOAH 88 in every scene */
 const WHO={IAN:'#b91c1c',NOAH:'#dc2626',EUNJIN:'#1d4ed8',SEONGUK:'#166534'};
 const SCENES=[
- {card:1,dur:2800},
- {img:A+'scene1.webp',dur:5600,lines:[
-   {who:'NOAH',text:'Ian\u2026 it\u2019s Saturday.',x:'56cqw',y:'9cqh',at:500},
-   {who:'IAN',text:'Champions don\u2019t sleep in.',x:'5cqw',y:'30cqh',at:2100},
-   {who:'NOAH',text:'You say that EVERY day.',x:'58cqw',y:'26cqh',at:3700}]},
- {img:A+'scene2.webp',dur:6400,lines:[
-   {who:'IAN',text:'\u201cBeat the 8 stages. Meet me at Hillview MRT. \u2014 Dad.\u201d',x:'4cqw',y:'9cqh',at:500},
-   {who:'NOAH',text:'DAD is the champion?!',x:'60cqw',y:'10cqh',at:2800},
-   {who:'IAN',text:'Then we become fighters.',x:'5cqw',y:'36cqh',at:4400}]},
- {img:A+'scene3.webp',dur:5200,lines:[
-   {who:'EUNJIN',text:'Eat. Hydrate. Win. In that order.',x:'6cqw',y:'9cqh',at:500},
-   {who:'NOAH',text:'Mum believes in us!',x:'60cqw',y:'12cqh',at:2900}]},
- {img:A+'scene4.webp',dur:6200,lines:[
-   {who:'IAN',text:'Again. One hundred.',x:'5cqw',y:'10cqh',at:500},
-   {who:'NOAH',text:'I call this\u2026 the Snack Spin!',x:'56cqw',y:'10cqh',at:2400},
-   {who:'IAN',text:'\u2026It works?!',x:'7cqw',y:'34cqh',at:4300}]},
- {img:A+'scene5.webp',dur:5400,lines:[
-   {who:'NOAH',text:'Wake me when we\u2019re fighters\u2026',x:'16cqw',y:'11cqh',at:700},
-   {who:'IAN',text:'You already are.',x:'60cqw',y:'9cqh',at:3200}]},
- {img:A+'scene6.webp',dur:6400,lines:[
-   {who:'SEONGUK',text:'You came all this way.',x:'36cqw',y:'8cqh',at:600},
-   {who:'IAN',text:'We trained. Together.',x:'4cqw',y:'9cqh',at:2700},
-   {who:'NOAH',text:'Hi Dad! \u2026I mean, CHAMPION!',x:'24cqw',y:'36cqh',at:4500}]},
- {img:A+'scene7.webp',dur:5600,title:1,lines:[
-   {who:'NOAH',text:'Ready, hyung?',x:'62cqw',y:'40cqh',at:600},
-   {who:'IAN',text:'Always.',x:'8cqw',y:'40cqh',at:2100}],end:'Now\u2026 the tournament begins.'}
+ {card:1,dur:1600},
+ {img:A+'scene1.webp',dur:1600,lines:[{who:'NOAH',text:'Ian\u2026 it\u2019s Saturday.',x:'56cqw',y:'9cqh',at:250}]},
+ {img:A+'scene1b.webp',dur:1250,lines:[{who:'IAN',text:'Champions don\u2019t sleep in.',x:'4cqw',y:'12cqh',at:250}]},
+ {img:A+'scene1c.webp',dur:1450,lines:[{who:'NOAH',text:'You say that EVERY day.',x:'6cqw',y:'10cqh',at:250}]},
+ {img:A+'scene2.webp',dur:1900,lines:[{who:'IAN',text:'\u201cBeat the 8 stages. Meet me at Hillview MRT. \u2014 Dad.\u201d',x:'4cqw',y:'9cqh',at:250}]},
+ {img:A+'scene2b.webp',dur:1250,lines:[{who:'NOAH',text:'DAD is the champion?!',x:'58cqw',y:'9cqh',at:250}]},
+ {img:A+'scene2c.webp',dur:1450,lines:[{who:'IAN',text:'Then we become fighters.',x:'33cqw',y:'8cqh',at:250}]},
+ {img:A+'scene3.webp',dur:1600,lines:[{who:'EUNJIN',text:'Eat. Hydrate. Win. In that order.',x:'6cqw',y:'9cqh',at:250}]},
+ {img:A+'scene3b.webp',dur:1250,lines:[]},
+ {img:A+'scene3c.webp',dur:1450,lines:[{who:'NOAH',text:'Mum believes in us!',x:'58cqw',y:'10cqh',at:250}]},
+ {img:A+'scene4.webp',dur:1600,lines:[{who:'IAN',text:'Again. One hundred.',x:'5cqw',y:'10cqh',at:250}]},
+ {img:A+'scene4b.webp',dur:1250,lines:[{who:'NOAH',text:'I call this\u2026 the Snack Spin!',x:'54cqw',y:'9cqh',at:250}]},
+ {img:A+'scene4c.webp',dur:1450,lines:[{who:'IAN',text:'\u2026It works?!',x:'40cqw',y:'10cqh',at:250}]},
+ {img:A+'scene5.webp',dur:1400,lines:[]},
+ {img:A+'scene5b.webp',dur:1450,lines:[{who:'NOAH',text:'Wake me when we\u2019re fighters\u2026',x:'6cqw',y:'10cqh',at:250}]},
+ {img:A+'scene5c.webp',dur:1450,lines:[{who:'IAN',text:'You already are.',x:'58cqw',y:'9cqh',at:250}]},
+ {img:A+'scene6.webp',dur:1600,lines:[{who:'SEONGUK',text:'You came all this way.',x:'36cqw',y:'8cqh',at:250}]},
+ {img:A+'scene6b.webp',dur:1350,lines:[{who:'IAN',text:'We trained. Together.',x:'4cqw',y:'10cqh',at:250}]},
+ {img:A+'scene6c.webp',dur:1550,lines:[{who:'NOAH',text:'Hi Dad! \u2026I mean, CHAMPION!',x:'4cqw',y:'34cqh',at:250}]},
+ {img:A+'scene7.webp',dur:1500,lines:[{who:'NOAH',text:'Ready, hyung?',x:'62cqw',y:'40cqh',at:250}]},
+ {img:A+'scene7b.webp',dur:1250,lines:[{who:'IAN',text:'Always.',x:'40cqw',y:'12cqh',at:250}]},
+ {img:A+'scene7c.webp',dur:2100,title:1,lines:[],end:'Now\u2026 the tournament begins.',endAt:1000}
 ];
 let el=null,timers=[],idx=-1,playing=false,panelFlip=false;
 function clearTimers(){timers.forEach(clearTimeout);timers=[]}
@@ -2212,7 +2214,7 @@ function show(i){
   const p=el.querySelector(panelFlip?'#siP1':'#siP0');
   const other=el.querySelector(panelFlip?'#siP0':'#siP1');
   p.style.backgroundImage='url('+sc.img+')';p.style.zIndex=2;other.style.zIndex=1;
-  p.classList.remove('in');void p.offsetWidth;p.classList.add('in');
+  p.className='siPanel';void p.offsetWidth;p.className='siPanel in mv'+(i%4);
   (sc.lines||[]).forEach((ln,k)=>{
    timers.push(setTimeout(()=>{
     el.querySelectorAll('.siBubble.show').forEach(b=>b.classList.add('old'));
@@ -2224,7 +2226,7 @@ function show(i){
     try{if(window.__audioReady&&typeof sfx==='function')sfx('select')}catch(e){}
    },ln.at));
   });
-  if(sc.end)timers.push(setTimeout(()=>{endEl.textContent=sc.end;endEl.style.display='block'},3600));
+  if(sc.end)timers.push(setTimeout(()=>{endEl.textContent=sc.end;endEl.style.display='block'},sc.endAt||3600));
  }
  el.querySelectorAll('#siSegs i').forEach((sg,k)=>{sg.className=k<i?'done':'';
   const b=sg.querySelector('b');b.style.transition='none';b.style.transform='scaleX('+(k<i?1:0)+')';
