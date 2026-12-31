@@ -978,11 +978,11 @@ window.__ms2={ko:koFx,super:superFx,cine:cineFx,spark:spark,shake:shake,reducedM
 #titleP1{height:69cqh!important;left:.6cqw!important;bottom:5.4cqh!important;
  transform:translateX(calc(var(--px,0)*-1.1cqw))}
 #titleP2{height:60.5cqh!important;right:.6cqw!important;bottom:5.4cqh!important;
- transform:translateX(calc(var(--px,0)*1.1cqw))}
+ transform:translateX(calc(var(--px,0)*1.1cqw)) scaleX(-1)}
 #titleCard.ms2In #titleP1{animation:ms2FromL .7s .3s cubic-bezier(.2,1.3,.3,1) both}
 #titleCard.ms2In #titleP2{animation:ms2FromR .7s .42s cubic-bezier(.2,1.3,.3,1) both}
 @keyframes ms2FromL{from{transform:translateX(-26cqw);opacity:0}to{transform:translateX(0);opacity:1}}
-@keyframes ms2FromR{from{transform:translateX(26cqw);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes ms2FromR{from{transform:translateX(26cqw) scaleX(-1);opacity:0}to{transform:translateX(0) scaleX(-1);opacity:1}}
 #titleCard .edition{z-index:7;top:57.5cqh!important;background:#d90429!important;border:.45cqh solid #fff!important;
  padding:.8cqh 2.6cqw!important;box-shadow:.8cqh .8cqh 0 #000!important;color:#fff!important;
  transform:translateX(-50%) skewX(-10deg)!important;font-size:3cqh!important;letter-spacing:.3em!important}
