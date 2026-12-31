@@ -7,8 +7,100 @@ html,body{margin:0;height:100%;overflow:hidden;background:#020617;font-family:sy
 #gameBox{position:relative;background:#000;box-shadow:0 0 40px rgba(0,0,0,.6)}
 canvas{display:block;width:100%;height:100%}
 /* Landscape rotation notice */
-#rotate{display:none;position:fixed;inset:0;z-index:99;background:#111827;color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px;font-weight:900;font-size:22px;line-height:1.6}
-@media (orientation:portrait){#rotate{display:flex}}
+/* ===== V36-ROTATE: cinematic portrait rotate screen ===== */
+#rotate{display:none;position:fixed;inset:0;z-index:9999;overflow:hidden;background:#00033d;color:#fff;
+ font-family:'Archivo Black','Arial Black',Impact,sans-serif;text-align:center}
+@media (orientation:portrait){#rotate{display:block}}
+.rotBg{position:absolute;inset:-6%;background:url(assets/stages/marina.webp) center/cover no-repeat;
+ filter:brightness(.55) saturate(1.3);animation:rotKen 16s ease-in-out infinite alternate}
+@keyframes rotKen{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.14) translateY(-2.5%)}}
+.rotShade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,3,61,.82),rgba(0,7,124,.25) 32%,transparent 52%,rgba(0,0,30,.92) 94%),
+ radial-gradient(circle at 50% 44%,transparent 26%,rgba(0,0,40,.6) 100%)}
+.rotRays{position:absolute;left:50%;top:47%;width:150vmin;height:150vmin;pointer-events:none;border-radius:50%;opacity:.45;
+ transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(255,210,31,.14) 0 5deg,transparent 5deg 13deg);
+ -webkit-mask-image:radial-gradient(circle,#000 0 32%,transparent 66%);mask-image:radial-gradient(circle,#000 0 32%,transparent 66%);
+ animation:rotSpin 70s linear infinite}
+@keyframes rotSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.rotPts{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.rotPts i{position:absolute;bottom:-3vh;border-radius:50%;opacity:0;
+ background:radial-gradient(circle,#fff7cc,#ffd21f 55%,transparent 72%);animation:rotRise linear infinite}
+@keyframes rotRise{0%{transform:translateY(0) translateX(0);opacity:0}12%{opacity:.95}100%{transform:translateY(-108vh) translateX(4vw);opacity:0}}
+.rotInner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ padding:calc(env(safe-area-inset-top,0px) + 18px) 20px calc(env(safe-area-inset-bottom,0px) + 18px);box-sizing:border-box}
+.rotSign{display:flex;align-items:center;gap:10px;padding:8px 18px 11px;background:#0a1a3f;border:2px solid #fff;border-radius:9px;
+ box-shadow:0 5px 0 rgba(0,0,0,.55),0 0 34px rgba(0,94,196,.8);font-family:Arial,Helvetica,sans-serif;font-weight:800;
+ font-size:clamp(19px,5.6vw,25px);letter-spacing:-.01em;white-space:nowrap;position:relative;animation:rotDrop .65s cubic-bezier(.2,1.4,.3,1) both}
+.rotSign::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:#005ec4;border-radius:0 0 7px 7px}
+.rotPill{background:#005ec4;color:#fff;font-weight:900;font-size:.72em;letter-spacing:.04em;border-radius:999px;padding:3px 11px;
+ box-shadow:inset 0 0 0 2px rgba(255,255,255,.92)}
+.rotAlt{font-size:.68em;font-weight:700;letter-spacing:.12em}
+@keyframes rotDrop{from{transform:translateY(-56px);opacity:0}to{transform:none;opacity:1}}
+.rotFighters{margin-top:10px;font-size:clamp(40px,12.5vw,58px);line-height:.95;letter-spacing:.01em;transform:skewX(-6deg);
+ background:linear-gradient(180deg,#fff 0 14%,#fff3a0 14% 32%,#ffd21f 32% 54%,#ff7a00 54% 76%,#d90429 76% 100%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#ffd21f;
+ filter:drop-shadow(3px 3px 0 rgba(69,10,10,.95));animation:rotSlam .6s .15s cubic-bezier(.16,1.5,.3,1) both}
+@keyframes rotSlam{0%{transform:skewX(-6deg) scale(2.2);opacity:0;filter:blur(6px) drop-shadow(3px 3px 0 rgba(69,10,10,.95))}
+ 60%{opacity:1}100%{transform:skewX(-6deg) scale(1);opacity:1;filter:blur(0) drop-shadow(3px 3px 0 rgba(69,10,10,.95))}}
+.rotStage{position:relative;width:min(94vw,400px);height:clamp(238px,37vh,330px);margin-top:6px}
+.rotArcs{position:absolute;left:50%;top:50%;width:min(78vw,300px);height:min(78vw,300px);
+ transform:translate(-50%,-50%);animation:rotArc 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes rotArc{0%,20%{transform:translate(-50%,-50%) rotate(14deg);opacity:.35}
+ 42%,76%{transform:translate(-50%,-50%) rotate(-14deg);opacity:1}96%,100%{transform:translate(-50%,-50%) rotate(14deg);opacity:.35}}
+.rotChar{position:absolute;bottom:2%;height:min(138px,20vh);z-index:1;filter:drop-shadow(4px 5px 0 rgba(0,0,0,.5))}
+.rotIan{left:-2%;animation:rotBob .64s ease-in-out infinite}
+.rotNoah{right:-2%;height:min(126px,18.4vh);transform:scaleX(-1);animation:rotBobF .64s .32s ease-in-out infinite}
+@keyframes rotBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes rotBobF{0%,100%{transform:scaleX(-1) translateY(0)}50%{transform:scaleX(-1) translateY(-7px)}}
+.rotPhone{position:absolute;left:50%;top:50%;z-index:2;height:min(196px,28.5vh);aspect-ratio:1/2;margin-left:0;
+ transform:translate(-50%,-50%);border:3px solid rgba(255,255,255,.92);border-radius:20px;background:#0b1026;
+ box-shadow:0 18px 44px rgba(0,0,0,.65),0 0 0 5px rgba(10,16,48,.85),0 0 42px rgba(0,94,196,.55);
+ animation:rotTurn 3.6s cubic-bezier(.34,1.3,.4,1) infinite;will-change:transform}
+@keyframes rotTurn{0%,20%{transform:translate(-50%,-50%) rotate(0deg) scale(1)}
+ 34%{transform:translate(-50%,-50%) rotate(-97deg) scale(1.05)}
+ 42%{transform:translate(-50%,-50%) rotate(-87deg) scale(1.05)}
+ 50%,76%{transform:translate(-50%,-50%) rotate(-90deg) scale(1.05)}
+ 88%{transform:translate(-50%,-50%) rotate(5deg) scale(1)}
+ 94%{transform:translate(-50%,-50%) rotate(-2deg) scale(1)}
+ 100%{transform:translate(-50%,-50%) rotate(0deg) scale(1)}}
+.rotScreen{position:absolute;inset:6px;border-radius:15px;overflow:hidden;background:#00033d;
+ animation:rotGlow 3.6s ease-in-out infinite}
+@keyframes rotGlow{0%,20%,88%,100%{box-shadow:inset 0 0 0 rgba(255,210,31,0)}
+ 42%,76%{box-shadow:inset 0 0 26px rgba(255,210,31,.85)}}
+.rotMini{position:absolute;left:50%;top:50%;width:182px;height:90px;transform:translate(-50%,-50%) rotate(90deg) scale(.94);
+ background:linear-gradient(180deg,rgba(0,3,61,.55),rgba(0,0,30,.35) 55%,rgba(0,0,30,.88)),url(assets/stages/marina.webp) center/cover;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.rotMiniSign{display:flex;align-items:center;gap:5px;background:#0a1a3f;border:1.5px solid #fff;border-radius:5px;
+ padding:2px 8px 4px;font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:11px;position:relative}
+.rotMiniSign::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#005ec4;border-radius:0 0 4px 4px}
+.rotMiniSign span{background:#005ec4;border-radius:999px;padding:1px 6px;font-size:8px;font-weight:900;
+ box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.92)}
+.rotMiniLogo{font-size:29px;line-height:1;letter-spacing:.01em;transform:skewX(-6deg);
+ background:linear-gradient(180deg,#fff 0 14%,#fff3a0 14% 32%,#ffd21f 32% 54%,#ff7a00 54% 76%,#d90429 76% 100%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#ffd21f;
+ filter:drop-shadow(2px 2px 0 rgba(69,10,10,.95))}
+.rotMiniTap{font-size:9px;letter-spacing:.18em;color:#fff;text-shadow:1px 1px 0 #d90429;animation:rotBlink 1.15s ease-in-out infinite}
+@keyframes rotBlink{0%,100%{opacity:1}50%{opacity:.45}}
+.rotNotch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:34%;height:5px;border-radius:99px;background:rgba(255,255,255,.35);z-index:3}
+.rotTitle{margin-top:4px;font-size:clamp(38px,11.5vw,54px);line-height:1.02;letter-spacing:.01em;color:#fff;
+ text-shadow:3px 3px 0 #7f1d1d,6px 6px 0 rgba(0,0,0,.55),0 0 30px rgba(255,210,31,.45);
+ animation:rotRise .6s .3s cubic-bezier(.16,1.5,.3,1) both}
+.rotTitle span{background:linear-gradient(180deg,#fff 0 14%,#fff3a0 14% 32%,#ffd21f 32% 54%,#ff7a00 54% 76%,#d90429 76% 100%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#ffd21f;
+ text-shadow:none;filter:drop-shadow(3px 3px 0 rgba(69,10,10,.95))}
+@keyframes rotRise{from{transform:translateY(34px) scale(.92);opacity:0}to{transform:none;opacity:1}}
+.rotSub{margin-top:12px;font-family:Arial,Helvetica,sans-serif;font-size:clamp(14px,4vw,17px);font-weight:700;
+ letter-spacing:.04em;color:#dbeafe;text-shadow:0 2px 8px rgba(0,0,0,.8);animation:rotRise .6s .42s cubic-bezier(.16,1.5,.3,1) both}
+.rotHint{margin-top:14px;padding:7px 18px;border:1.5px solid rgba(255,210,31,.75);border-radius:999px;
+ background:rgba(10,16,48,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+ font-family:'Noto Sans KR',sans-serif;font-size:14px;font-weight:800;letter-spacing:.06em;color:#fff3a0;
+ animation:rotHintPulse 1.8s ease-in-out infinite}
+@keyframes rotHintPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 rgba(255,210,31,0)}
+ 50%{transform:scale(1.05);box-shadow:0 0 22px rgba(255,210,31,.5)}}
+@media (prefers-reduced-motion:reduce){
+ #rotate *,#rotate *::before,#rotate *::after{animation:none!important}
+ .rotPhone{transform:translate(-50%,-50%) rotate(-90deg) scale(1.05)}
+ .rotArcs{opacity:.9}.rotNoah{transform:scaleX(-1)}
+}
 /* Select */
 #selectUI{position:absolute;inset:0;display:flex;gap:10px;padding:12px;background:radial-gradient(circle at 50% 28%,#141b3d,#05070f 78%);z-index:10}
 #leftCol{flex:1.4;display:flex;flex-direction:column;min-width:0;padding-top:34px}
@@ -985,8 +1077,8 @@ window.__ms2={ko:koFx,super:superFx,cine:cineFx,spark:spark,shake:shake,reducedM
  transform:translateX(calc(var(--px,0)*-1.1cqw))}
 #titleP2{height:60.5cqh!important;right:.6cqw!important;bottom:5.4cqh!important;
  transform:translateX(calc(var(--px,0)*1.1cqw)) scaleX(-1)}
-#titleCard.ms2In #titleP1{animation:ms2FromL .7s .3s cubic-bezier(.2,1.3,.3,1) both}
-#titleCard.ms2In #titleP2{animation:ms2FromR .7s .42s cubic-bezier(.2,1.3,.3,1) both}
+#titleCard.ms2In #titleP1{animation:ms2FromL .7s .3s cubic-bezier(.2,1.3,.3,1) backwards}
+#titleCard.ms2In #titleP2{animation:ms2FromR .7s .42s cubic-bezier(.2,1.3,.3,1) backwards}
 @keyframes ms2FromL{from{transform:translateX(-26cqw);opacity:0}to{transform:translateX(0);opacity:1}}
 @keyframes ms2FromR{from{transform:translateX(26cqw) scaleX(-1);opacity:0}to{transform:translateX(0) scaleX(-1);opacity:1}}
 #titleCard .edition{z-index:7;top:57.5cqh!important;background:#d90429!important;border:.45cqh solid #fff!important;
@@ -1185,7 +1277,30 @@ SP special (hold = charge) · GD guard</div>
 <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="setSound"> Sound &amp; music</label>
 <div style="margin-top:10px;line-height:1.7;color:#334155"><b>Keyboard (1P)</b><br>Move WASD / Arrows · W jump · S crouch<br>Punch U=LP약 I=MP중 O=HP강 · Kick J=LK약 K=MK중 L=HK강<br>Special SPACE (hold=charge, 100 gauge tap=Super) · Guard SHIFT · Throw T (or LP+LK)<br>2P: P2 move Arrows · Punch 7/8/9 · Kick 4/5/6 (numpad) · Special 0<br><b>Touch</b>: joystick + LP MP HP / LK MK HK + SP/GD<br><br>Move List<br>· LP/MP/HP · LK/MK/HK = 약·중·강 (light fast, heavy slow &amp; strong)<br>· Crouch + Punch/Kick = Low attack / Low sweep<br>· Double-tap forward/back = Dash / Backdash (invincible)<br>· ↓ then ← + Kick = Spinning Kick (IAN: 1 heavy knockdown hit · NOAH: multi-hit, no knockdown)<br>· Punch + Kick together = Throw (break it with Guard timing)<br>· Tap forward at the moment of impact = Parry (no damage + gauge)<br>· Hold Special to charge, Lv3 + 50 gauge = EX<br>· At 100 gauge, tap Special briefly = Super Combo<br>· Keep getting hit and you get dizzy (DIZZY); blocking still takes chip damage<br>· 2P: P1 = WASD + JKL / P2 = Arrow keys + , . /</div>
 <button id="setClose">Close</button></div>
-</div></div><div id="rotate">Please rotate your phone<br><span style="font-size:14px;color:#94a3b8">This is a landscape game</span></div>
+</div></div><div id="rotate" role="img" aria-label="Rotate your phone to landscape to play Hillview Fighters">
+<div class="rotBg"></div><div class="rotShade"></div><div class="rotRays"></div>
+<div class="rotPts"><i style="left:8%;width:5px;height:5px;animation-duration:7s;animation-delay:-1s"></i><i style="left:18%;width:4px;height:4px;animation-duration:9s;animation-delay:-4s"></i><i style="left:30%;width:6px;height:6px;animation-duration:6.5s;animation-delay:-2s"></i><i style="left:44%;width:4px;height:4px;animation-duration:8s;animation-delay:-6s"></i><i style="left:57%;width:5px;height:5px;animation-duration:7.5s;animation-delay:-0.5s"></i><i style="left:68%;width:4px;height:4px;animation-duration:9.5s;animation-delay:-3s"></i><i style="left:79%;width:6px;height:6px;animation-duration:6s;animation-delay:-5s"></i><i style="left:88%;width:4px;height:4px;animation-duration:8.5s;animation-delay:-1.5s"></i><i style="left:94%;width:5px;height:5px;animation-duration:7s;animation-delay:-7s"></i><i style="left:38%;width:3px;height:3px;animation-duration:10s;animation-delay:-8s"></i></div>
+<div class="rotInner">
+<div class="rotSign"><span class="rotPill">DT3</span><span>Hillview</span><span class="rotAlt">&#23665;&#26223;</span></div>
+<div class="rotFighters">FIGHTERS</div>
+<div class="rotStage">
+<svg class="rotArcs" viewBox="0 0 300 300" fill="none" aria-hidden="true">
+<path d="M62 92 A102 102 0 0 1 208 62" stroke="#ffd21f" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 13"/>
+<path d="M238 208 A102 102 0 0 1 92 238" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 13"/>
+<path d="M196 44 L216 66 L186 72 Z" fill="#ffd21f"/>
+<path d="M104 256 L84 234 L114 228 Z" fill="#38bdf8"/>
+</svg>
+<img class="rotChar rotIan" src="assets/ian/idle1.webp" alt="">
+<img class="rotChar rotNoah" src="assets/noah/idle1.webp" alt="">
+<div class="rotPhone"><div class="rotScreen"><div class="rotMini">
+<div class="rotMiniSign"><span>DT3</span>Hillview &#23665;&#26223;</div>
+<div class="rotMiniLogo">FIGHTERS</div><div class="rotMiniTap">PUSH 1P START</div>
+</div></div><div class="rotNotch"></div></div>
+</div>
+<div class="rotTitle">ROTATE<br><span>TO PLAY</span></div>
+<div class="rotSub">Hillview Fighters is a landscape game</div>
+<div class="rotHint">&#44032;&#47196;&#47196; &#46028;&#47140;&#51452;&#49464;&#50836;</div>
+</div></div>
 <script>
 /* ===== v21 assets: external WebP frames, lazy-loaded per character =====
    48 frames/character on a uniform 512x512 logical canvas (anchor 256,492).
@@ -2348,6 +2463,73 @@ function poll(){
 requestAnimationFrame(poll);
 /* proof hooks (deterministic capture; not used by gameplay) */
 window.__ms2={ko:koFx,super:superFx,cine:cineFx,spark:spark,shake:shake,reducedMotion:RM};
+})();
+</script>
+<!--V36-WARMUP--><script>
+/* ===== V36 title warm-up: Ian & Noah shadow-box before the battle =====
+   Frame-swap choreography (idle bounce, LP/LK, dash-in feint + HP, crouch HK,
+   spin), Noah half a loop out of phase so they alternate. Faces each other:
+   Ian right, Noah left (scaleX(-1) preserved). Pauses off-title / portrait /
+   hidden tab; static under prefers-reduced-motion. */
+(function(){
+"use strict";
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var p1=document.getElementById('titleP1'),p2=document.getElementById('titleP2'),
+    intro=document.getElementById('introUI');
+if(!p1||!p2||!intro)return;
+var LOOP=6.45;
+var SEQ=[[0,'idle1'],[.16,'idle2'],[.32,'idle3'],[.48,'idle4'],[.64,'idle3'],[.8,'idle2'],[.96,'idle1'],
+[1.15,'lp1'],[1.27,'lp2'],[1.39,'lp3'],[1.55,'lp2'],[1.67,'idle2'],
+[1.85,'lk1'],[1.97,'lk2'],[2.11,'lk3'],[2.27,'lk2'],[2.4,'idle3'],
+[2.65,'walkF1'],[2.77,'walkF2'],[2.89,'walkF3'],[3.01,'walkF4'],
+[3.13,'hp1'],[3.27,'hp2'],[3.41,'hp3'],[3.59,'hp2'],
+[3.73,'walkB1'],[3.85,'walkB2'],[3.97,'walkB3'],[4.09,'idle1'],
+[4.3,'crouch1'],[4.45,'crouch2'],[4.6,'hk1'],[4.74,'hk2'],[4.9,'hk3'],[5.08,'hk2'],[5.22,'idle4'],
+[5.45,'spin1'],[5.62,'spin2'],[5.79,'spin1'],[5.96,'idle2'],[6.12,'idle3'],[6.28,'idle4']];
+var FRAMES={};SEQ.forEach(function(s){FRAMES[s[1]]=1});
+var ready=false,pending=0,URLS={};
+/* Preload frames as blob URLs: swapping src then never hits the network
+   (the SW is network-first, so path swaps re-fetch and abort each other). */
+['ian','noah'].forEach(function(id){Object.keys(FRAMES).forEach(function(f){
+ pending++;var path='assets/'+id+'/'+f+'.webp';
+ fetch(path).then(function(r){return r.blob()}).then(function(b){
+  URLS[id+'/'+f]=URL.createObjectURL(b);
+ }).catch(function(){URLS[id+'/'+f]=path})
+ .then(function(){if(--pending<=0)ready=true});});});
+setTimeout(function(){ready=true},3000); /* never block forever on a slow frame */
+function smooth(a,b,t){var x=Math.max(0,Math.min(1,(t-a)/(b-a)));return x*x*(3-2*x)}
+function envelope(t){ /* dash-in feint: in 2.65-3.13, hold, back 3.73-4.09 */
+ return smooth(2.65,3.13,t)*(1-smooth(3.73,4.09,t));}
+function feint(t){ /* small step-in on LP and LK */
+ return Math.max(smooth(1.15,1.39,t)*(1-smooth(1.55,1.8,t)),
+                 smooth(1.85,2.11,t)*(1-smooth(2.27,2.55,t)));}
+function frameAt(t){var f='idle1';for(var i=0;i<SEQ.length;i++){if(t>=SEQ[i][0])f=SEQ[i][1];else break}return f}
+var cur={ian:'',noah:''};
+function pose(img,id,t,dir){
+ var f=frameAt(t);
+ if(cur[id]!==f){cur[id]=f;img.src=URLS[id+'/'+f]||('assets/'+id+'/'+f+'.webp');}
+ var x=dir*(4.6*envelope(t)+0.8*feint(t));
+ var idle=f.indexOf('idle')===0;
+ var y=idle?-0.65*Math.abs(Math.sin(t*Math.PI/0.64)):-0.15;
+ var px=dir<0?'calc(var(--px,0)*1.1cqw - '+(-x).toFixed(2)+'cqw)'
+             :'calc(var(--px,0)*-1.1cqw + '+x.toFixed(2)+'cqw)';
+ img.style.transform='translateX('+px+') translateY('+y.toFixed(2)+'cqh)'+(dir<0?' scaleX(-1)':'');
+}
+function titleVisible(){
+ if(document.hidden||intro.classList.contains('hidden'))return false;
+ if(matchMedia('(orientation: portrait)').matches)return false;
+ var si=document.getElementById('storyIntro');
+ if(si&&!si.classList.contains('out')&&si.style.display!=='none')return false;
+ return true;
+}
+var t0=performance.now();
+setInterval(function(){
+ if(!ready||!titleVisible())return;
+ var t=((performance.now()-t0)/1000)%LOOP;
+ pose(p1,'ian',t,1);
+ pose(p2,'noah',(t+LOOP/2)%LOOP,-1);
+},70);
+window.__titleWarmup={state:function(){return{ian:cur.ian,noah:cur.noah}}};
 })();
 </script>
 </body></html>
