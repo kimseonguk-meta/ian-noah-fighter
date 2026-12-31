@@ -1,6 +1,6 @@
-const CACHE = 'hillview-fighters-v37';
+const CACHE = 'hillview-fighters-v38';
 const ASSETS = ['./', './index.html', './manifest.webmanifest',
-  './icons/icon-192.png', './icons/icon-512.png', './intro.mp4',
+  './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './intro.mp4',
   './assets/stage-main.webp', './assets/stage-mid.webp',
   './assets/stage-foreground.webp',
   './assets/stages/thumb-merlion.webp','./assets/stages/thumb-hawker.webp',
