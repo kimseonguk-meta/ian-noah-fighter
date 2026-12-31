@@ -916,6 +916,53 @@ img.portrait,#vsPImg,#vsCImg{image-rendering:pixelated}
 @media (hover:hover) and (pointer:fine){
  #controls .btns6,#controls #spGd,#controls #joy,#controls #joyZone,#controls #joy2,#controls #joyZone2{display:none!important}
 }
+
+/* ===== V37-INSTALL: app download / install button ===== */
+.installBtn{display:inline-flex;align-items:center;gap:.7em;cursor:pointer;border:0;
+ font-family:'Archivo Black','Arial Black',Impact,sans-serif;letter-spacing:.12em;color:#1a1000;
+ background:linear-gradient(180deg,#fff3a0 0,#ffd21f 38%,#ff7a00 78%,#f2540a 100%);
+ border-radius:999px;box-shadow:0 .55em 0 #7f1d1d,0 0 1.6em rgba(255,210,31,.55),inset 0 2px 0 rgba(255,255,255,.85);
+ animation:instPulse 1.9s ease-in-out infinite;transition:transform .12s}
+.installBtn:hover{transform:translateY(-2px) scale(1.03)}
+.installBtn:active{transform:translateY(3px);box-shadow:0 .15em 0 #7f1d1d,0 0 1.2em rgba(255,210,31,.5)}
+.installBtn svg{width:1.25em;height:1.25em;flex:none}
+.installBtn .instSub{font-family:Arial,Helvetica,sans-serif;font-weight:800;letter-spacing:.04em;opacity:.75}
+@keyframes instPulse{0%,100%{box-shadow:0 .55em 0 #7f1d1d,0 0 1.1em rgba(255,210,31,.4),inset 0 2px 0 rgba(255,255,255,.85)}
+ 50%{box-shadow:0 .55em 0 #7f1d1d,0 0 2.2em rgba(255,210,31,.85),inset 0 2px 0 rgba(255,255,255,.85)}}
+#installTitle{position:absolute;left:50%;top:83.5cqh;transform:translateX(-50%);z-index:9;
+ padding:1.5cqh 3.2cqw;font-size:3cqh;white-space:nowrap}
+#installTitle:hover{transform:translateX(-50%) translateY(-2px) scale(1.03)}
+#installTitle:active{transform:translateX(-50%) translateY(3px)}
+#installTitle .instSub{font-size:.52em}
+#installRotate{margin-top:16px;padding:13px 26px;font-size:16px;animation:instPulse 1.9s ease-in-out infinite,rotRise .6s .55s cubic-bezier(.16,1.5,.3,1) both}
+#installRotate .instSub{font-size:10px}
+body.installed .installBtn{display:none!important}
+#instSheet{position:fixed;inset:0;z-index:10001;display:none;align-items:flex-end;justify-content:center;
+ background:rgba(0,2,30,.72);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+#instSheet.open{display:flex}
+.instCard{width:min(440px,94vw);margin-bottom:max(18px,env(safe-area-inset-bottom));background:linear-gradient(180deg,#0a1a3f,#00073d);
+ border:2px solid rgba(255,210,31,.85);border-radius:22px;padding:22px 22px 18px;color:#fff;text-align:left;
+ box-shadow:0 24px 60px rgba(0,0,0,.7),0 0 40px rgba(0,94,196,.45);animation:instUp .35s cubic-bezier(.2,1.3,.3,1) both;
+ font-family:Arial,Helvetica,sans-serif;max-height:86vh;overflow:auto}
+@keyframes instUp{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+.instCard .instHead{display:flex;align-items:center;gap:14px}
+.instCard .instHead img{width:56px;height:56px;border-radius:14px;border:2px solid rgba(255,255,255,.8)}
+.instCard h3{margin:0;font-family:'Archivo Black','Arial Black',Impact,sans-serif;font-size:20px;letter-spacing:.06em;
+ background:linear-gradient(180deg,#fff3a0,#ffd21f 55%,#ff7a00);-webkit-background-clip:text;background-clip:text;
+ -webkit-text-fill-color:transparent;color:#ffd21f}
+.instCard .instTag{font-size:12.5px;color:#bfdbfe;font-weight:700;margin-top:3px}
+.instSteps{margin:16px 0 4px;padding:0;list-style:none;counter-reset:inst}
+.instSteps li{counter-increment:inst;display:flex;gap:12px;align-items:flex-start;padding:9px 0;
+ border-top:1px solid rgba(125,211,252,.22);font-size:15px;line-height:1.45;font-weight:600}
+.instSteps li::before{content:counter(inst);flex:none;width:26px;height:26px;border-radius:50%;
+ background:#005ec4;color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;
+ box-shadow:inset 0 0 0 2px rgba(255,255,255,.85)}
+.instSteps b{color:#ffd21f}
+.instClose{width:100%;margin-top:14px;padding:13px;border:0;border-radius:14px;cursor:pointer;
+ font-family:'Archivo Black','Arial Black',Impact,sans-serif;font-size:15px;letter-spacing:.1em;color:#1a1000;
+ background:linear-gradient(180deg,#fff3a0,#ffd21f 45%,#ff7a00);box-shadow:0 4px 0 #7f1d1d}
+.instClose:active{transform:translateY(3px);box-shadow:0 1px 0 #7f1d1d}
+@media (prefers-reduced-motion:reduce){.installBtn,#installRotate{animation:none!important}.instCard{animation:none!important}}
 </style><!-- ===== MotionSites ROUND 2 layer: cinematic structure redesign (v33) =====
      CSS in <head>, script before <script>
 (function(){
@@ -1233,7 +1280,7 @@ window.__ms2={ko:koFx,super:superFx,cine:cineFx,spark:spark,shake:shake,reducedM
  #ms2Fx.koOn .ko{opacity:1}#ms2Fx .bar{transition:none}
 }
 </style>
-</head><body><div id="wrap"><div id="gameBox"><div id="introUI"><div id="titleCard" class="slam"><div class="arcadeHud"><span>1P&nbsp;&nbsp;000000</span><span>HI-SCORE&nbsp;&nbsp;1432500</span><span class="hudCoin">INSERT COIN</span></div><img id="titleP1" class="titleFighter" alt=""><img id="titleP2" class="titleFighter" alt=""><div id="stationSign"><span class="dt3Pill">DT3</span><span class="stName">Hillview</span><span class="stAlt">&#23665;&#26223;</span></div><div class="logo"><span class="arcadeWord">FIGHTERS</span></div><div class="edition">FAMILY CHAMPIONSHIP EDITION</div><div class="tap">PUSH 1P START.</div><div class="copy">&copy;KIM FAMILY&nbsp;&nbsp;2026</div><div class="coinLine">CREDIT= 1</div></div></div>
+</head><body><div id="wrap"><div id="gameBox"><div id="introUI"><div id="titleCard" class="slam"><div class="arcadeHud"><span>1P&nbsp;&nbsp;000000</span><span>HI-SCORE&nbsp;&nbsp;1432500</span><span class="hudCoin">INSERT COIN</span></div><img id="titleP1" class="titleFighter" alt=""><img id="titleP2" class="titleFighter" alt=""><div id="stationSign"><span class="dt3Pill">DT3</span><span class="stName">Hillview</span><span class="stAlt">&#23665;&#26223;</span></div><div class="logo"><span class="arcadeWord">FIGHTERS</span></div><div class="edition">FAMILY CHAMPIONSHIP EDITION</div><div class="tap">PUSH 1P START.</div><div class="copy">&copy;KIM FAMILY&nbsp;&nbsp;2026</div><div class="coinLine">CREDIT= 1</div><button type="button" class="installBtn" id="installTitle" aria-label="Install Hillview Fighters app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg><span>INSTALL APP</span><span class="instSub">앱으로 다운로드</span></button></div></div>
 <canvas id="cv" width="960" height="540"></canvas>
 <div id="selectUI" class="hidden"><div id="worldMap"><svg id="mrtSvg" viewBox="0 0 1000 351" preserveAspectRatio="none" aria-label="Singapore MRT map"><path d="M531 47L506 49L435 80L431 74L433 80L414 96L394 97L400 136L393 155L397 168L393 148L371 142L367 127L346 140L360 159L357 167L368 169L357 168L364 176L356 168L353 183L354 160L345 148L339 152L340 159L327 165L324 181L319 183L324 181L325 165L311 170L321 164L316 158L324 164L334 160L338 139L317 141L311 135L301 145L294 142L305 138L290 138L291 134L316 131L328 136L346 132L360 122L366 108L359 122L344 131L359 122L355 118L364 108L358 108L365 105L359 96L373 96L383 112L368 123L373 141L395 146L398 137L392 97L376 93L359 95L361 89L347 79L329 82L330 77L322 77L306 80L267 103L227 115L221 125L222 133L200 144L198 170L181 190L172 194L147 228L137 228L144 236L130 261L113 273L111 283L123 276L103 309L108 326L90 338L81 358L88 358L88 364L79 364L88 365L88 371L79 371L92 371L92 375L79 376L86 376L86 380L79 381L93 386L93 390L78 390L92 397L86 396L85 401L80 398L84 424L80 424L156 440L161 437L151 422L137 429L99 428L100 409L163 407L130 407L130 400L129 407L111 407L101 399L102 387L161 383L161 374L102 374L102 364L160 364L160 350L151 350L153 335L173 330L141 288L146 280L158 288L173 278L177 281L164 291L172 298L187 287L172 302L180 302L210 321L226 311L215 303L214 295L223 294L223 301L235 309L242 307L242 290L246 306L268 303L269 294L272 305L281 305L281 299L271 292L286 301L300 301L300 293L306 291L306 317L289 318L273 337L256 346L246 340L271 318L246 320L197 344L193 339L182 345L182 355L205 391L230 413L221 418L217 412L224 420L261 395L251 369L238 360L249 352L268 365L273 378L312 366L292 356L295 352L304 350L331 364L348 359L346 354L333 350L338 347L363 348L368 343L350 336L334 320L307 317L307 305L331 305L307 291L343 303L338 294L333 296L354 266L342 260L345 251L355 253L350 248L344 251L341 244L329 240L331 237L348 239L357 252L356 257L348 253L344 258L356 265L341 288L348 303L404 308L395 293L380 292L394 270L390 262L395 269L412 268L396 270L385 286L399 293L418 312L414 318L438 328L431 337L404 325L391 333L435 352L452 333L456 335L470 344L451 366L466 372L489 347L512 361L511 353L530 357L523 361L537 354L534 359L549 360L549 367L513 365L571 397L585 393L587 382L589 390L604 376L588 379L589 373L554 371L551 364L578 372L591 367L577 358L552 363L551 360L585 353L597 362L597 354L609 363L611 345L627 353L701 314L867 280L895 279L900 283L896 286L910 284L937 290L962 289L965 281L981 281L981 274L995 274L994 281L1003 281L1003 267L980 266L981 254L955 246L984 253L1003 228L1002 216L1022 223L1023 231L1025 225L994 209L946 199L952 194L944 191L930 171L904 163L905 167L881 165L872 171L881 173L870 174L861 182L818 178L796 168L781 155L781 148L746 129L742 122L721 124L710 132L708 123L666 106L637 118L626 112L634 102L617 91L621 88L618 82L598 79L599 74L602 80L611 77L609 71L578 57L567 64L572 56L557 51L552 59L545 54L538 57L547 50L531 47Z" fill="#cbd372" stroke="none" stroke-linejoin="round"/><path d="M634 259L644 266L650 280L661 274L650 280L648 296L664 305L680 297L667 306L642 306L646 318L659 331L654 335L627 324L619 334L613 331L615 322L608 325L602 319L581 320L570 315L610 324L639 320L638 307L646 297L639 293L618 299L650 291L645 275L635 272L644 274L644 267L634 259Z" fill="#cbd372" stroke="none" stroke-linejoin="round"/><path d="M364 274L387 277L379 291L390 294L378 298L360 286L364 274Z" fill="#cbd372" stroke="none" stroke-linejoin="round"/><path d="M649 114L674 127L687 118L680 127L710 133L690 148L672 172L686 147L704 135L667 129L649 114Z" fill="#cbd372" stroke="none" stroke-linejoin="round"/><polyline points="309,141 314,160 329,184 340,191 363,195 392,206 430,216 452,226 459,231 467,239 464,251 446,251 439,248 451,233 468,215 503,200 530,198 559,191 595,185 603,170 620,166 629,191" fill="none" stroke="#005ec4" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="309,141 314,160 329,184 340,191 363,195 392,206 430,216 452,226 459,231 467,239 464,251 446,251 439,248 451,233 468,215 503,200 530,198 559,191 595,185 603,170 620,166 629,191" fill="none" stroke="#bfe0ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="309" cy="141" r="5.5" fill="#fff" stroke="#005ec4" stroke-width="3"/><circle cx="340" cy="191" r="5.5" fill="#fff" stroke="#005ec4" stroke-width="3"/><circle cx="430" cy="216" r="5.5" fill="#fff" stroke="#005ec4" stroke-width="3"/><circle cx="467" cy="239" r="5.5" fill="#fff" stroke="#005ec4" stroke-width="3"/><circle cx="439" cy="248" r="5.5" fill="#fff" stroke="#005ec4" stroke-width="3"/><circle cx="503" cy="200" r="5.5" fill="#fff" stroke="#005ec4" stroke-width="3"/><circle cx="595" cy="185" r="5.5" fill="#fff" stroke="#005ec4" stroke-width="3"/><circle cx="629" cy="191" r="5.5" fill="#fff" stroke="#005ec4" stroke-width="3"/><text class="lbl" x="26" y="44" font-size="30" fill="#fff" letter-spacing="6">SINGAPORE</text><text class="lbl" x="28" y="74" font-size="16" fill="#7cc0ff" letter-spacing="3">DOWNTOWN LINE</text><g><rect x="190" y="82" width="92" height="40" rx="20" fill="#005ec4" stroke="#fff" stroke-width="3.5"/><text x="236" y="111" font-size="26" fill="#fff" text-anchor="middle">DT3</text><text class="lbl" x="236" y="150" font-size="23" fill="#fff" text-anchor="middle" letter-spacing="1">HILLVIEW</text></g><g class="pin" id="pin0"><circle cx="485" cy="267" r="17"/><text x="485" y="274">1</text></g><g class="pin" id="pin1"><circle cx="403" cy="259" r="17"/><text x="403" y="266">2</text></g><g class="pin" id="pin2"><circle cx="362" cy="130" r="17"/><text x="362" y="137">3</text></g><g class="pin" id="pin3"><circle cx="412" cy="200" r="17"/><text x="412" y="207">4</text></g><g class="pin" id="pin4"><circle cx="591" cy="173" r="17"/><text x="591" y="180">5</text></g><g class="pin" id="pin5"><circle cx="371" cy="292" r="17"/><text x="371" y="299">6</text></g><g class="pin" id="pin6"><circle cx="504" cy="225" r="17"/><text x="504" y="232">7</text></g><g class="pin" id="pin7"><circle cx="314" cy="174" r="19"/><text x="314" y="181">8</text></g><text class="lbl" x="329" y="318" font-size="15" fill="#fff" letter-spacing="2">SENTOSA</text></svg><div id="mapTag">SINGAPORE &middot; DOWNTOWN LINE</div></div><div class="insertCoin">INSERT COIN</div><button id="backBtn">&#9664; TITLE</button><div id="selectHead"><div class="playerSelect arcadeWord">PLAYER SELECT</div></div><div id="leftCol"><div id="pvPlate"><div id="pvStats"></div><div id="pvImg"></div><p id="pvDesc"></p><div id="pvName">1P IAN</div></div><div id="gridWrap"><div id="grid"></div><div id="recLine"></div></div></div>
 <div id="pvSpeech"></div><div id="serviceBar" aria-label="Game mode and services">
@@ -1299,7 +1346,7 @@ SP special (hold = charge) · GD guard</div>
 </div>
 <div class="rotTitle">ROTATE<br><span>TO PLAY</span></div>
 <div class="rotSub">Hillview Fighters is a landscape game</div>
-<div class="rotHint">&#44032;&#47196;&#47196; &#46028;&#47140;&#51452;&#49464;&#50836;</div>
+<div class="rotHint">&#44032;&#47196;&#47196; &#46028;&#47140;&#51452;&#49464;&#50836;</div><button type="button" class="installBtn" id="installRotate" aria-label="Install Hillview Fighters app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg><span>INSTALL APP</span><span class="instSub">앱으로 다운로드</span></button>
 </div></div>
 <script>
 /* ===== v21 assets: external WebP frames, lazy-loaded per character =====
@@ -2530,6 +2577,67 @@ setInterval(function(){
  pose(p2,'noah',(t+LOOP/2)%LOOP,-1);
 },70);
 window.__titleWarmup={state:function(){return{ian:cur.ian,noah:cur.noah}}};
+})();
+</script>
+
+<script>
+/* ===== V37-INSTALL: PWA install prompt + guide sheet ===== */
+(function(){
+"use strict";
+var deferred=null;
+var standalone=matchMedia('(display-mode: standalone)').matches||
+ matchMedia('(display-mode: fullscreen)').matches||
+ matchMedia('(display-mode: minimal-ui)').matches||
+ navigator.standalone===true;
+if(standalone)document.body.classList.add('installed');
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;});
+addEventListener('appinstalled',function(){deferred=null;document.body.classList.add('installed');closeSheet();});
+if(navigator.getInstalledRelatedApps){navigator.getInstalledRelatedApps().then(function(a){
+ if(a&&a.length)document.body.classList.add('installed');}).catch(function(){});}
+
+var ua=navigator.userAgent||'';
+var isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var isAndroid=/Android/.test(ua);
+
+var sheet=document.createElement('div');sheet.id='instSheet';sheet.setAttribute('role','dialog');
+sheet.setAttribute('aria-modal','true');sheet.setAttribute('aria-label','Install Hillview Fighters');
+var steps;
+if(isIOS){steps='<li><span>Safari 하단 <b>공유 버튼</b> (네모+화살표) 탭</span></li>'
+ +'<li><span><b>홈 화면에 추가</b> (Add to Home Screen) 선택</span></li>'
+ +'<li><span>오른쪽 위 <b>추가</b> 탭 — 아이콘으로 바로 실행!</span></li>';}
+else if(isAndroid){steps='<li><span>Chrome 오른쪽 위 <b>⋮ 메뉴</b> 탭</span></li>'
+ +'<li><span><b>앱 설치</b> 또는 <b>홈 화면에 추가</b> 선택</span></li>'
+ +'<li><span><b>설치</b> 탭 — 아이콘으로 바로 실행!</span></li>';}
+else{steps='<li><span>브라우저 주소창 오른쪽 <b>설치 아이콘</b> 클릭</span></li>'
+ +'<li><span>또는 메뉴에서 <b>앱 설치 / 이 사이트를 앱으로 설치</b> 선택</span></li>'
+ +'<li><span><b>설치</b> 클릭 — 바탕화면에서 바로 실행!</span></li>';}
+sheet.innerHTML='<div class="instCard"><div class="instHead"><img src="icons/icon-192.png" alt="">'
+ +'<div><h3>INSTALL APP</h3><div class="instTag">HILLVIEW FIGHTERS · 홈 화면에 아이콘 추가하고 전체화면으로 플레이</div></div></div>'
+ +'<ol class="instSteps">'+steps+'</ol>'
+ +'<button type="button" class="instClose">닫기</button></div>';
+document.body.appendChild(sheet);
+function openSheet(){sheet.classList.add('open');}
+function closeSheet(){sheet.classList.remove('open');}
+sheet.addEventListener('click',function(e){if(e.target===sheet||e.target.closest('.instClose'))closeSheet();});
+addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet();});
+
+function onInstall(e){
+ e.stopPropagation();e.preventDefault();
+ if(deferred){var p=deferred;deferred=null;
+  p.prompt();
+  if(p.userChoice)p.userChoice.then(function(c){
+   if(c&&c.outcome==='accepted')document.body.classList.add('installed');
+  }).catch(function(){});
+ }else{openSheet();}
+}
+['installTitle','installRotate'].forEach(function(id){
+ var b=document.getElementById(id);if(!b)return;
+ b.addEventListener('pointerdown',function(e){e.stopPropagation();});
+ b.addEventListener('click',onInstall);
+});
+window.__install={state:function(){return{standalone:standalone,hasPrompt:!!deferred,
+ installed:document.body.classList.contains('installed'),isIOS:isIOS,isAndroid:isAndroid};},
+ openGuide:openSheet};
 })();
 </script>
 </body></html>
